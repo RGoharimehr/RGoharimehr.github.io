@@ -302,43 +302,6 @@
         ]
       },
       {
-        "name": "Liquid Cooling RD Studio",
-        "url": "https://github.com/RGoharimehr/liquid-cooling-rd-studio",
-        "lang": "Python",
-        "license": "",
-        "desc": "Parameter-driven reference design for liquid-cooled data centers — chiller plant to facility water to CDU to direct-to-chip racks — with preliminary sizing, a browser 3D model and IFC4 / PCF / Revit handoff.",
-        "tags": [
-          "Data Center Cooling",
-          "Reference Design",
-          "BIM"
-        ]
-      },
-      {
-        "name": "Data Center Equipment Finder",
-        "url": "https://github.com/RGoharimehr/DATA-CENTER-EQUIPMENT-FINDER",
-        "demo": "https://rgoharimehr.github.io/DATA-CENTER-EQUIPMENT-FINDER/",
-        "lang": "Python",
-        "license": "",
-        "desc": "Find data center cooling equipment by size, connection compatibility, flow coefficient and capacity. Python package, CLI, web UI and JSON API, with PDF-to-catalogue ingestion.",
-        "tags": [
-          "Equipment Selection",
-          "CLI",
-          "Web App"
-        ]
-      },
-      {
-        "name": "Omniverse WebRTC Monitor",
-        "url": "https://github.com/RGoharimehr/webrtc-react",
-        "lang": "Python",
-        "license": "",
-        "desc": "React engineering dashboard over a live WebRTC stream of NVIDIA Omniverse, with a Python bridge that connects the UI to Flownex, Ansys, Kit or any solver over JSON WebSockets.",
-        "tags": [
-          "React",
-          "WebRTC",
-          "Digital Twin"
-        ]
-      },
-      {
         "name": "metareader",
         "url": "https://github.com/RGoharimehr/metareader",
         "lang": "Python",
@@ -347,17 +310,6 @@
         "tags": [
           "Data Processing",
           "Excel / Parquet"
-        ]
-      },
-      {
-        "name": "LATFS Lab Website",
-        "url": "https://github.com/RGoharimehr/ortegalab",
-        "lang": "JavaScript",
-        "license": "",
-        "desc": "Public website, content management and internal platform for the Laboratory for Advanced Thermal and Fluid Systems at Villanova University (Express, SQLite, browser JavaScript).",
-        "tags": [
-          "Web Platform",
-          "Node.js"
         ]
       }
     ],
