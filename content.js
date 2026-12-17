@@ -151,7 +151,10 @@
         c.projects.items.forEach(function (p) {
           var tags = (p.tags || []).map(function (t) { return '<span class="tag-pill">' + esc(t) + "</span>"; }).join("");
           pg.appendChild(el("div", "project-card",
-            '<div class="project-thumb"></div><div class="project-body"><h4>' + esc(p.title) + "</h4><p>" + esc(p.text) + '</p><div class="tags">' + tags + "</div></div>"));
+            (p.thumb
+              ? '<div class="project-thumb has-img"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" loading="lazy"></div>'
+              : '<div class="project-thumb"></div>') +
+            '<div class="project-body"><h4>' + esc(p.title) + "</h4><p>" + esc(p.text) + '</p><div class="tags">' + tags + "</div></div>"));
         });
       }
     }
@@ -181,8 +184,6 @@
               g.appendChild(fig);
             });
             block.appendChild(g);
-          } else {
-            block.appendChild(el("div", "event-empty", "<span>📷</span><span>Photos coming soon</span>"));
           }
           list.appendChild(block);
         });
@@ -193,14 +194,30 @@
     if (c.videos) {
       head("#videos", c.videos.tag, c.videos.title);
       renderSectionImage("#videos", c.videos);
+      var vf = q("#videos .video-feature");
       var vg = q("#videos .video-grid");
+      function player(v, preload) {
+        return '<div class="video-frame"><video controls playsinline preload="' + preload + '"' +
+          (v.poster ? ' poster="' + esc(v.poster) + '"' : "") +
+          '><source src="' + esc(v.src) + '" type="video/mp4"></video></div>';
+      }
       if (vg && c.videos.items) {
         vg.innerHTML = "";
-        c.videos.items.forEach(function (v) {
+        c.videos.items.forEach(function (v, i) {
+          if (i === 0 && vf) {
+            var hl = (v.highlights || []).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+            var tg = (v.tags || []).map(function (t) { return '<span class="tag-pill">' + esc(t) + "</span>"; }).join("");
+            vf.innerHTML = player(v, "metadata") +
+              '<div class="video-body">' + (v.kicker ? '<span class="video-kicker">' + esc(v.kicker) + "</span>" : "") +
+              "<h3>" + esc(v.title) + "</h3><p>" + esc(v.desc) + "</p>" +
+              (hl ? '<ul class="video-highlights">' + hl + "</ul>" : "") +
+              (tg ? '<div class="tags">' + tg + "</div>" : "") + "</div>";
+            return;
+          }
           vg.appendChild(el("div", "video-card",
-            '<div class="video-frame"><video controls preload="none"><source src="' + esc(v.src) + '" type="video/mp4"></video></div>' +
-            '<div class="video-body"><h4>' + esc(v.title) + "</h4><p>" + esc(v.desc) + "</p></div>"));
+            player(v, "none") + '<div class="video-body"><h4>' + esc(v.title) + "</h4><p>" + esc(v.desc) + "</p></div>"));
         });
+        vg.style.display = vg.children.length ? "" : "none";
       }
     }
 

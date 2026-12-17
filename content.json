@@ -4,11 +4,11 @@
     "name": "Reza Goharimehr",
     "titleAccent": "Thermal Scientist & Engineer",
     "lead": "I develop Flow Network Models and physics-based Digital Twins for large-scale data center cooling systems, with current work focused on two-phase direct-to-chip cooling, system integration, experimental validation, and thermal-hydraulic modeling.",
-    "primaryBtnText": "View my work",
-    "primaryBtnHref": "#projects",
+    "primaryBtnText": "Watch the Digital Twin",
+    "primaryBtnHref": "#videos",
     "cvBtnText": "View / Download CV",
     "cvBtnHref": "Reza-Goharimehr-CV.html",
-    "photo": "images/reza-goharimehr.png",
+    "photo": "images/reza-goharimehr.jpg",
     "photoCaption": "Villanova University · Mechanical Engineering"
   },
   "about": {
@@ -129,7 +129,7 @@
       {
         "year": "2026",
         "title": "Development of a Flow Network Modeling Approach for End-to-End Data Center Direct-to-Chip Two-Phase Cooling Systems",
-        "authors": "A. Heydari, <strong>R. Goharimehr</strong>, A. Ortega, M. Mehrabikermani, Y. Manaserh, V. Britz, M. Venter — SEMI-THERM."
+        "authors": "A. Heydari, <strong>R. Goharimehr*</strong>, A. Ortega, M. Mehrabikermani, Y. Manaserh, V. Britz, M. Venter — 42nd Semiconductor Thermal Measurement, Modeling &amp; Management Symposium (SEMI-THERM), San Jose, CA, March 2026. (*Corresponding author)"
       },
       {
         "year": "2024",
@@ -181,14 +181,19 @@
     ],
     "education": [
       {
+        "meta": "Jan 2024 — Present",
+        "title": "Ph.D., Mechanical Engineering · Villanova University",
+        "text": "Laboratory for Advanced Thermal and Fluid Systems, advised by Dr. Alfonso Ortega. Research on Flow Network Modeling, two-phase cooling and Digital Twins for data center cooling systems."
+      },
+      {
         "meta": "Sep 2016 — Sep 2019",
-        "title": "M.S., Mechanical Engineering",
-        "text": "Dissertation: “Numerical Simulation of Multicomponent Multiphase Flow Transport through Porous Media via Lattice Boltzmann Method.”"
+        "title": "M.S., Mechanical Engineering · Shahid Beheshti University",
+        "text": "Tehran, Iran. Dissertation: “Numerical Simulation of Multicomponent Multiphase Flow Transport through Porous Media via Lattice Boltzmann Method.”"
       },
       {
         "meta": "Sep 2011 — Nov 2015",
-        "title": "B.S., Mechanical Engineering",
-        "text": "Final project: simulation of fluid flow around a circular obstacle at various Reynolds numbers using Ansys CFX."
+        "title": "B.S., Mechanical Engineering · Islamic Azad University, Najafabad",
+        "text": "Isfahan, Iran. Final project: simulation of fluid flow around a circular obstacle at various Reynolds numbers using Ansys CFX."
       }
     ],
     "image": ""
@@ -205,7 +210,19 @@
           "Two-Phase Cooling",
           "Flow Network Modeling",
           "System Integration"
-        ]
+        ],
+        "thumb": "images/projects/omnicool-pod.jpg"
+      },
+      {
+        "title": "Digital Twin — NVIDIA Omniverse",
+        "text": "Developed a physics-based Digital Twin architecture coupling thermal-fluid system simulation with telemetry, parametric controls, and 3D visualization for monitoring and analysis of data center cooling systems.",
+        "tags": [
+          "NVIDIA Omniverse",
+          "Digital Twin",
+          "Telemetry",
+          "3D Visualization"
+        ],
+        "thumb": "images/projects/digital-twin.jpg"
       },
       {
         "title": "ES2 Project 5.1 — Single-Phase vs. Two-Phase Data Center Cooling",
@@ -235,16 +252,6 @@
           "Instrumentation",
           "Validation"
         ]
-      },
-      {
-        "title": "Digital Twin — NVIDIA Omniverse",
-        "text": "Developed a physics-based Digital Twin architecture coupling thermal-fluid system simulation with telemetry, parametric controls, and 3D visualization for monitoring and analysis of data center cooling systems.",
-        "tags": [
-          "NVIDIA Omniverse",
-          "Digital Twin",
-          "Telemetry",
-          "3D Visualization"
-        ]
       }
     ],
     "image": ""
@@ -254,7 +261,7 @@
     "title": "Conferences & Exhibitions",
     "items": [
       {
-        "role": "Exhibitor · Speaker · Short Course co instructor ",
+        "role": "Exhibitor · Speaker · Short Course Co-Instructor",
         "title": "SEMI-THERM 42 — San Jose, CA",
         "meta": "Mar 2026 · Exhibited at the Villanova Engineering booth, presented the FNM paper, and contributed to the Digital Twin short course module.",
         "photos": []
@@ -281,13 +288,33 @@
     "image": ""
   },
   "videos": {
-    "tag": "Watch",
-    "title": "Simulation & Demo Videos",
+    "tag": "Featured work",
+    "title": "OMNICOOL Digital Twin",
     "items": [
       {
+        "src": "videos/omnicool-digital-twin.mp4",
+        "poster": "images/omnicool-digital-twin-poster.jpg",
+        "kicker": "NVIDIA Omniverse · Flownex · ARPA-E OMNICOOL",
+        "title": "A physics-based Digital Twin of a 250 kW two-phase cooling POD",
+        "desc": "A guided walkthrough of the OMNICOOL Digital Twin I built in NVIDIA Omniverse. It couples a physics-based Flow Network Model with CFD-based surrogate models to give fast, interactive predictions for the whole cooling system, from the rooftop heat-rejection unit down to the cold plates on each server.",
+        "highlights": [
+          "Flow Network Model of the full two-phase loop drives the 3D scene",
+          "CFD surrogate models for airflow and heat rejection",
+          "Walks through racks, cold plates, manifolds, separator and pumps",
+          "Live readouts of cooling power, IT load and PUE"
+        ],
+        "tags": [
+          "NVIDIA Omniverse",
+          "OpenUSD",
+          "Flownex",
+          "Digital Twin"
+        ]
+      },
+      {
         "src": "videos/omnicool.mp4",
-        "title": "OMNICOOL Digital Twin Demo",
-        "desc": "Walkthrough of the NVIDIA Omniverse Digital Twin for the OMNICOOL two-phase data center cooling system — coupling Flow Network Modeling with CFD, live telemetry, and interactive control."
+        "poster": "images/omnicool-dashboard-poster.jpg",
+        "title": "Live control & telemetry dashboard (earlier build)",
+        "desc": "Earlier version of the Digital Twin: change IT load, ambient temperature and fan speed and watch the coupled simulation respond in real time."
       }
     ],
     "image": ""
@@ -344,5 +371,5 @@
     ],
     "image": ""
   },
-  "footer": "© 2026 Reza Goharimehr. Built with curiosity for thermal science and engineering."
+  "footer": "© 2026 Reza Goharimehr · Villanova University"
 }

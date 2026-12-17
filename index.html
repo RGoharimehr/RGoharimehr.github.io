@@ -624,6 +624,13 @@
     background: linear-gradient(135deg, rgba(255,106,61,0.25), rgba(56,189,248,0.2));
     position:relative;
   }
+  .project-thumb:not(.has-img){ height:4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .project-thumb:not(.has-img)::after{ display:none; }
+  .project-card:last-child:nth-child(odd){ grid-column: 1 / -1; }
+  .project-thumb.has-img{ height:190px; background:#0c131d; }
+  .project-thumb.has-img img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s ease; }
+  .project-card:hover .project-thumb.has-img img{ transform: scale(1.04); }
+  .project-thumb.has-img::after{ background-image:none; background: linear-gradient(to top, rgba(10,14,20,0.55), transparent 55%); }
   .project-thumb::after{
     content:"";
     position:absolute; inset:0;
@@ -830,7 +837,7 @@
     width:100%;
     height:100%;
     display:block;
-    object-fit: cover;
+    object-fit: contain;
     background:#000;
   }
   .video-fallback{
@@ -857,6 +864,35 @@
     color:#fff;
   }
   .video-body{ padding:20px 22px; }
+
+  /* Featured Digital Twin video */
+  .video-feature{
+    display:grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    background: var(--panel);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+    margin-bottom:28px;
+  }
+  .video-feature .video-frame{ aspect-ratio:auto; min-height:100%; display:flex; align-items:center; }
+  .video-feature .video-frame video{ height:auto; aspect-ratio:16/9; }
+  .video-feature .video-body{ padding:30px 30px 28px; display:flex; flex-direction:column; justify-content:center; }
+  .video-kicker{
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:1.4px; font-weight:700;
+    color: var(--accent); margin-bottom:12px;
+  }
+  .video-feature h3{ font-size:1.35rem; line-height:1.3; margin-bottom:12px; color:#f0f4f8; }
+  .video-feature .video-body p{ font-size:0.95rem; margin-bottom:16px; }
+  .video-highlights{ list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:18px; }
+  .video-highlights li{ position:relative; padding-left:20px; font-size:0.9rem; color:#c3cedb; line-height:1.5; }
+  .video-highlights li::before{
+    content:""; position:absolute; left:2px; top:0.55em;
+    width:8px; height:8px; border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .video-grid:empty{ display:none; }
   .video-body h4{ font-size:1rem; margin-bottom:6px; }
   .video-body p{ color: var(--text-dim); font-size:0.85rem; }
   .video-note{
@@ -923,10 +959,15 @@
   .swatch-graphite{ background: linear-gradient(135deg, #22d3ee, #94a3b8); }
   .swatch-amber{ background: linear-gradient(135deg, #f5b942, #60a5fa); }
 
+  @media (max-width: 1100px){
+    .video-feature{ grid-template-columns:1fr; }
+  }
+
   @media (max-width: 860px){
     .hero{ grid-template-columns:1fr; padding-top:90px; }
     .hero-visual{ order:-1; max-width:280px; margin:0 auto; }
-    .about-grid, .research-grid, .project-grid, .video-grid, .tool-grid, .exp-grid{ grid-template-columns:1fr; }
+    .about-grid, .research-grid, .project-grid, .video-grid, .tool-grid, .exp-grid, .video-feature{ grid-template-columns:1fr; }
+    .video-feature .video-body{ padding:22px; }
     .nav-toggle{ display:flex; }
     .nav-links{
       position:absolute;
@@ -972,14 +1013,13 @@
     <a href="#" class="logo" aria-label="Home">R<span>G</span>.</a>
     <div class="nav-links" id="nav-links">
       <a href="#about">About</a>
+      <a href="#videos">Digital Twin</a>
       <a href="#research">Research</a>
       <a href="#skills">Skills</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#events">Events</a>
-      <a href="#videos">Videos</a>
-      <a href="#tools">Tools</a>
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="btn btn-primary nav-cta" style="padding:9px 18px; font-size:0.82rem;">Get in touch</a>
@@ -995,12 +1035,12 @@
       I develop Flow Network Models and physics-based Digital Twins for large-scale data center cooling systems, with current work focused on two-phase direct-to-chip cooling, system integration, experimental validation, and thermal-hydraulic modeling.
     </p>
     <div class="btn-row">
-      <a href="#projects" class="btn btn-primary">View my work</a>
+      <a href="#videos" class="btn btn-primary">Watch the Digital Twin</a>
       <a href="Reza-Goharimehr-CV.html" class="btn btn-ghost" target="_blank" rel="noopener">View / Download CV</a>
     </div>
   </div>
   <div class="hero-visual">
-    <img src="images/reza-goharimehr.png" alt="Reza Goharimehr">
+    <img src="images/reza-goharimehr.jpg" alt="Reza Goharimehr" width="900" height="900" fetchpriority="high">
     <div class="label">Villanova University · Mechanical Engineering</div>
   </div>
 </section>
@@ -1028,42 +1068,52 @@
   <span class="about-video-badge">OMNICOOL Digital Twin · live simulation</span>
 </section>
 
+<section id="videos">
+  <div class="section-head">
+    <span class="tag">Featured work</span>
+    <h2>OMNICOOL Digital Twin</h2>
+  </div>
+  <div class="video-feature">
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="images/omnicool-digital-twin-poster.jpg">
+        <source src="videos/omnicool-digital-twin.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-body">
+      <span class="video-kicker">NVIDIA Omniverse · Flownex · ARPA-E OMNICOOL</span>
+      <h3>A physics-based Digital Twin of a 250 kW two-phase cooling POD</h3>
+      <p>A guided walkthrough of the OMNICOOL Digital Twin I built in NVIDIA Omniverse. It couples a physics-based Flow Network Model with CFD-based surrogate models to give fast, interactive predictions for the whole cooling system, from the rooftop heat-rejection unit down to the cold plates on each server.</p>
+      <ul class="video-highlights"><li>Flow Network Model of the full two-phase loop drives the 3D scene</li><li>CFD surrogate models for airflow and heat rejection</li><li>Walks through racks, cold plates, manifolds, separator and pumps</li><li>Live readouts of cooling power, IT load and PUE</li></ul>
+      <div class="tags"><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">OpenUSD</span><span class="tag-pill">Flownex</span><span class="tag-pill">Digital Twin</span></div>
+    </div>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="images/omnicool-dashboard-poster.jpg">
+          <source src="videos/omnicool.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-body">
+        <h4>Live control &amp; telemetry dashboard (earlier build)</h4>
+        <p>Earlier version of the Digital Twin: change IT load, ambient temperature and fan speed and watch the coupled simulation respond in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="research">
   <div class="section-head">
     <span class="tag">Focus areas</span>
     <h2>Research Interests</h2>
   </div>
   <div class="research-grid">
-    <div class="research-card">
-      <div class="icon">🔥</div>
-      <h3>Heat &amp; Mass Transfer</h3>
-      <p>Conduction, convection, and radiation modeling in complex geometries and multiphase systems.</p>
-    </div>
-    <div class="research-card">
-      <div class="icon">🌀</div>
-      <h3>Computational Fluid Dynamics</h3>
-      <p>High-fidelity CFD simulation, mesh convergence studies, and parametric design-of-experiments.</p>
-    </div>
-    <div class="research-card">
-      <div class="icon">⚙️</div>
-      <h3>Thermal-Fluid Systems</h3>
-      <p>System-level thermal management for energy, propulsion, and electronics applications.</p>
-    </div>
-    <div class="research-card">
-      <div class="icon">📊</div>
-      <h3>Data-Driven Modeling</h3>
-      <p>Reduced-order and surrogate models built from simulation matrices to accelerate design cycles.</p>
-    </div>
-    <div class="research-card">
-      <div class="icon">🧪</div>
-      <h3>Experimental Validation</h3>
-      <p>Bench and lab-scale testing to validate and calibrate computational thermal models.</p>
-    </div>
-    <div class="research-card">
-      <div class="icon">🛠️</div>
-      <h3>Design Optimization</h3>
-      <p>Coupling simulation with optimization workflows to improve thermal efficiency and reliability.</p>
-    </div>
+    <div class="research-card"><div class="icon">🌀</div><h3>Flow Network Modeling</h3><p>System-level thermal-hydraulic modeling of large-scale cooling loops, components, and operating conditions.</p></div>
+    <div class="research-card"><div class="icon">❄️</div><h3>Two-Phase Cooling</h3><p>Direct-to-chip two-phase cooling, boiling heat transfer, pressure-drop analysis, and component characterization.</p></div>
+    <div class="research-card"><div class="icon">🔥</div><h3>Thermal Management</h3><p>Heat transfer and thermal performance analysis for high-density computing and electronics cooling systems.</p></div>
+    <div class="research-card"><div class="icon">🧪</div><h3>Experimental Validation</h3><p>Thermal-fluid test benches, instrumentation, data acquisition, and model-to-test correlation.</p></div>
+    <div class="research-card"><div class="icon">🌐</div><h3>Digital Twins</h3><p>Physics-based Digital Twins coupling system simulation, telemetry, controls, and 3D visualization.</p></div>
+    <div class="research-card"><div class="icon">⚙️</div><h3>System Integration</h3><p>Integration of equipment specifications, performance curves, CAD information, and experimental data into system models.</p></div>
   </div>
 </section>
 
@@ -1074,27 +1124,20 @@
   </div>
   <div class="about-grid">
     <div>
-      <h4 style="font-size:0.95rem; margin-bottom:12px; color: var(--text-dim); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Simulation &amp; Analysis</h4>
-      <div class="tags">
-        <span class="tag-pill">Ansys Fluent (Expert)</span>
-        <span class="tag-pill">Ansys CFX (Expert)</span>
-        <span class="tag-pill">Ansys Workbench (Expert)</span>
-        <span class="tag-pill">Flownex SE</span>
-        <span class="tag-pill">NVIDIA Omniverse</span>
-        <span class="tag-pill">Tecplot</span>
-        <span class="tag-pill">ParaView</span>
-        <span class="tag-pill"></span>
-      </div>
+      <h4 class="skills-label">Thermal &amp; Hardware Engineering</h4>
+      <div class="tags"><span class="tag-pill">Thermal management</span><span class="tag-pill">Heat transfer</span><span class="tag-pill">Fluid flow</span><span class="tag-pill">Two-phase cooling</span><span class="tag-pill">Data center cooling systems</span><span class="tag-pill">Thermal-hydraulic system analysis</span><span class="tag-pill">Component characterization</span><span class="tag-pill">Heat-exchanger analysis</span><span class="tag-pill">Cooling-loop design</span></div>
     </div>
     <div>
-      <h4 style="font-size:0.95rem; margin-bottom:12px; color: var(--text-dim); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Programming</h4>
-      <div class="tags">
-        <span class="tag-pill">FORTRAN (Expert)</span>
-        <span class="tag-pill">MATLAB</span>
-        <span class="tag-pill">Python</span>
-        <span class="tag-pill"></span>
-        <span class="tag-pill">C#</span>
-      </div>
+      <h4 class="skills-label">CFD &amp; Numerical Modeling</h4>
+      <div class="tags"><span class="tag-pill">Computational Fluid Dynamics</span><span class="tag-pill">Flow Network Modeling</span><span class="tag-pill">Multiphase flow</span><span class="tag-pill">Numerical validation</span><span class="tag-pill">Mesh convergence studies</span><span class="tag-pill">Lattice Boltzmann methods</span><span class="tag-pill">Surrogate modeling</span><span class="tag-pill">Design optimization</span></div>
+    </div>
+    <div>
+      <h4 class="skills-label">Experimental &amp; Laboratory Testing</h4>
+      <div class="tags"><span class="tag-pill">Thermal-fluid testing</span><span class="tag-pill">Flow-loop design and construction</span><span class="tag-pill">Sensor installation and wiring</span><span class="tag-pill">Instrumentation</span><span class="tag-pill">Temperature and pressure measurement</span><span class="tag-pill">Flow measurement</span><span class="tag-pill">Data acquisition</span><span class="tag-pill">Model-to-test correlation</span></div>
+    </div>
+    <div>
+      <h4 class="skills-label">Software &amp; Programming</h4>
+      <div class="tags"><span class="tag-pill">Ansys Fluent</span><span class="tag-pill">Ansys CFX</span><span class="tag-pill">Ansys Workbench</span><span class="tag-pill">Flownex SE</span><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Tecplot</span><span class="tag-pill">ParaView</span><span class="tag-pill">Python</span><span class="tag-pill">MATLAB</span><span class="tag-pill">FORTRAN</span><span class="tag-pill">C#</span></div>
     </div>
   </div>
 </section>
@@ -1105,55 +1148,12 @@
     <h2>Publications &amp; Reports</h2>
   </div>
   <div class="pub-list">
-    <div class="pub-item">
-      <div class="pub-year">2026</div>
-      <div>
-        <h4>Development of a Flow Network Modeling Approach for End-to-End Data Center Direct-to-Chip Two-Phase Cooling Systems</h4>
-        <p>A. Heydari, <strong>R. Goharimehr*</strong>, A. Ortega, M. Mehrabikermani, Y. Manaserh, V. Britz, M. Venter — 42nd Semiconductor Thermal Measurement, Modeling &amp; Management Symposium (SEMI-THERM), San Jose, CA. (*Corresponding author)</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2024</div>
-      <div>
-        <h4>Studying a droplet impaction on a vibrating porous medium</h4>
-        <p>E. Ezzatneshan, R. Sadraei, <strong>R. Goharimehr</strong> — Engineering Applications of Computational Fluid Mechanics, 18(1), 2410360.</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2023</div>
-      <div>
-        <h4></h4>
-        <p>G. Pradipta, V. Tran, <strong>R. Goharimehr</strong>, J. Hong, X. Yong, X. Cheng — Bulletin of the American Physical Society (APS).</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2021</div>
-      <div>
-        <h4>Study of fingering dynamics of two immiscible fluids in a homogeneous porous medium with considering wettability effects using a pore-scale multicomponent lattice Boltzmann model</h4>
-        <p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — European Journal of Computational Mechanics, 30(4–6).</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2021</div>
-      <div>
-        <h4>A pseudopotential lattice Boltzmann method for simulation of two-phase flow transport in porous medium at high-density and high-viscosity ratios</h4>
-        <p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — Geofluids, 2021(1), 5668743.</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2020</div>
-      <div>
-        <h4>Study of spontaneous mobility and imbibition of a liquid droplet in contact with fibrous porous media considering wettability effects</h4>
-        <p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — Physics of Fluids, 32(11).</p>
-      </div>
-    </div>
-    <div class="pub-item">
-      <div class="pub-year">2020</div>
-      <div>
-        <h4>Effect of multiphase lattice Boltzmann collision models with single- and multi-relaxation times for simulation of liquid-vapor two-phase flows</h4>
-        <p><strong>R. Goharimehr</strong> — Mechanical Engineering Sharif, 363(1), 77–88 (in Persian).</p>
-      </div>
-    </div>
+    <div class="pub-item"><div class="pub-year">2026</div><div><h4>Development of a Flow Network Modeling Approach for End-to-End Data Center Direct-to-Chip Two-Phase Cooling Systems</h4><p>A. Heydari, <strong>R. Goharimehr*</strong>, A. Ortega, M. Mehrabikermani, Y. Manaserh, V. Britz, M. Venter — 42nd Semiconductor Thermal Measurement, Modeling &amp; Management Symposium (SEMI-THERM), San Jose, CA, March 2026. (*Corresponding author)</p></div></div>
+    <div class="pub-item"><div class="pub-year">2024</div><div><h4>Studying a droplet impaction on a vibrating porous medium</h4><p>E. Ezzatneshan, R. Sadraei, <strong>R. Goharimehr</strong> — Engineering Applications of Computational Fluid Mechanics, 18(1), 2410360.</p></div></div>
+    <div class="pub-item"><div class="pub-year">2021</div><div><h4>Study of fingering dynamics of two immiscible fluids in a homogeneous porous medium with considering wettability effects using a pore-scale multicomponent lattice Boltzmann model</h4><p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — European Journal of Computational Mechanics, 30(4–6).</p></div></div>
+    <div class="pub-item"><div class="pub-year">2021</div><div><h4>A pseudopotential lattice Boltzmann method for simulation of two-phase flow transport in porous medium at high-density and high-viscosity ratios</h4><p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — Geofluids, 2021(1), 5668743.</p></div></div>
+    <div class="pub-item"><div class="pub-year">2020</div><div><h4>Study of spontaneous mobility and imbibition of a liquid droplet in contact with fibrous porous media considering wettability effects</h4><p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — Physics of Fluids, 32(11).</p></div></div>
+    <div class="pub-item"><div class="pub-year">2020</div><div><h4>Effect of multiphase lattice Boltzmann collision models with single- and multi-relaxation times for simulation of liquid-vapor two-phase flows</h4><p><strong>R. Goharimehr</strong> — Mechanical Engineering Sharif, 363(1), 77–88.</p></div></div>
   </div>
   <div style="margin-top:20px;">
     <a href="https://scholar.google.com/citations?user=eXuwz8wAAAAJ&amp;hl=en" class="btn btn-ghost" target="_blank" rel="noopener">View full profile on Google Scholar</a>
@@ -1169,41 +1169,17 @@
     <div>
       <h3 class="timeline-label">Experience</h3>
       <div class="timeline">
-        <div class="tl-item">
-          <div class="meta">Jan 2024 — Present</div>
-          <h4>Ph.D. Researcher, Mechanical Engineering · Villanova University</h4>
-          <p>Research Assistant in the Laboratory for Advanced Thermal and Fluid Systems, advised by Dr. Alfonso Ortega. Leading development of Digital Twins of large-scale data center liquid cooling systems (ES2 Project 5.1) and Flow Network Models for the ARPA-E OMNICOOL project with NVIDIA and Vertiv, in collaboration with Dr. Bahgat Sammakia (Binghamton University).</p>
-        </div>
-        <div class="tl-item">
-          <div class="meta">Aug 2022 — Dec 2023</div>
-          <h4>Ph.D. Student &amp; Teaching/Research Assistant · Binghamton University, SUNY</h4>
-          <p>Thomas J. Watson College of Engineering and Applied Science, Department of Mechanical Engineering. Began doctoral studies before transferring to Villanova University to continue Ph.D. research under Dr. Alfonso Ortega.</p>
-        </div>
-        <div class="tl-item">
-          <div class="meta">Jun 2018 — Aug 2022</div>
-          <h4>Research Assistant · Multiphase Flow Laboratory, Shahid Beheshti University</h4>
-          <p>Tehran, Iran, under the supervision of Dr. E. Ezzatneshan. Mentored undergraduate students through the research process on multiphase and multicomponent lattice Boltzmann simulation.</p>
-        </div>
-        <div class="tl-item">
-          <div class="meta"></div>
-          <h4>Teaching Assistant · Shahid Beheshti University</h4>
-          <p>New Technologies Engineering Department. Taught the graduate course "Advanced Numerical Computation Methods" (~25 students/semester), including FORTRAN, Tecplot, and MATLAB instruction; designed lesson plans and course materials.</p>
-        </div>
+        <div class="tl-item"><div class="meta">Jan 2024 — Present</div><h4>Ph.D. Student Research Assistant · Villanova University</h4><p>Laboratory for Advanced Thermal and Fluid Systems. Conduct thermal-fluid modeling, system integration, experimental validation, and engineering analysis for large-scale data center cooling systems; work directly with academic and industry partners on component development and system-level simulation.</p></div>
+        <div class="tl-item"><div class="meta">Sep 2022 — Jan 2024</div><h4>Teaching Assistant · Binghamton University</h4><p>Thomas J. Watson College of Engineering and Applied Science. Provided instructional and laboratory support for engineering courses, including technical materials, student assistance, and computational or laboratory instruction.</p></div>
+        <div class="tl-item"><div class="meta">Jun 2018 — Aug 2022</div><h4>Research Assistant · Multiphase Flow Laboratory, Shahid Beheshti University</h4><p>Developed numerical models for multiphase and multicomponent flow using lattice Boltzmann methods, investigating fluid transport, interfacial dynamics, wettability, and flow through porous media.</p></div>
       </div>
     </div>
     <div>
       <h3 class="timeline-label">Education</h3>
       <div class="timeline">
-        <div class="tl-item">
-          <div class="meta">Sep 2016 — Sep 2019</div>
-          <h4>M.S., Mechanical Engineering · Shahid Beheshti University (SBU)</h4>
-          <p>Tehran, Iran. GPA 16.12/20 (highest rank in class). Dissertation: "Numerical Simulation of Multicomponent Multiphase Flow Transport through a Porous Media Using the Lattice Boltzmann Method," advised by Dr. E. Ezzatneshan.</p>
-        </div>
-        <div class="tl-item">
-          <div class="meta">Sep 2011 — Nov 2015</div>
-          <h4>B.S., Mechanical Engineering · Islamic Azad University (IAUN)</h4>
-          <p>Najafabad, Isfahan, Iran. GPA 15.59/20. Final project: simulation of fluid flow around a circular obstacle at various Reynolds numbers using Ansys CFX.</p>
-        </div>
+        <div class="tl-item"><div class="meta">Jan 2024 — Present</div><h4>Ph.D., Mechanical Engineering · Villanova University</h4><p>Laboratory for Advanced Thermal and Fluid Systems, advised by Dr. Alfonso Ortega. Research on Flow Network Modeling, two-phase cooling and Digital Twins for data center cooling systems.</p></div>
+        <div class="tl-item"><div class="meta">Sep 2016 — Sep 2019</div><h4>M.S., Mechanical Engineering · Shahid Beheshti University</h4><p>Tehran, Iran. Dissertation: “Numerical Simulation of Multicomponent Multiphase Flow Transport through Porous Media via Lattice Boltzmann Method.”</p></div>
+        <div class="tl-item"><div class="meta">Sep 2011 — Nov 2015</div><h4>B.S., Mechanical Engineering · Islamic Azad University, Najafabad</h4><p>Isfahan, Iran. Final project: simulation of fluid flow around a circular obstacle at various Reynolds numbers using Ansys CFX.</p></div>
       </div>
     </div>
   </div>
@@ -1215,38 +1191,11 @@
     <h2>Projects</h2>
   </div>
   <div class="project-grid">
-    <div class="project-card">
-      <div class="project-thumb"></div>
-      <div class="project-body">
-        <h4>OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)</h4>
-        <p>A 250 kW self-contained, containerized POD with a clear scaling path to 1 MW+, demonstrated live at the ARPA-E Energy Innovation Summit. End-to-end two-phase pumped refrigeration (R515B heat rejection / R1234yf at the chip) achieves ~0.005°C/W package thermal resistance, PUE below 1.05, and zero water consumption at ≥40°C ambient. Built with Vertiv, Boyd (Eaton), Binghamton University, and Villanova University, integrated with a physics-based NVIDIA Omniverse Digital Twin.</p>
-        <div class="tags"><span class="tag-pill">ARPA-E</span><span class="tag-pill">Two-Phase Refrigeration</span><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Digital Twin</span></div>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-thumb"></div>
-      <div class="project-body">
-        <h4>Two-Phase Data Center Component Library</h4>
-        <p>Cold-plates, quick disconnects, flow regulators, and two-phase heat exchangers developed in the Flownex Simulation Environment and validated against experimental test data (e.g. Kandlikar two-phase cold-plate model).</p>
-        <div class="tags"><span class="tag-pill">Flownex</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Validation</span></div>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-thumb"></div>
-      <div class="project-body">
-        <h4>Single-Phase vs. Two-Phase Cooling Comparison</h4>
-        <p>Transient simulation of identical server racks under a 40%→100% heat-load spike; the two-phase system showed a 30% lower chip case-temperature rise (29.5°C vs. 42.1°C) due to latent-heat cooling.</p>
-        <div class="tags"><span class="tag-pill">Transient Simulation</span><span class="tag-pill">System Comparison</span></div>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-thumb"></div>
-      <div class="project-body">
-        <h4>XR Remote Control Interface (Apple Vision Pro)</h4>
-        <p>Immersive control panel for the Digital Twin — IT load, ambient temperature, fan speed, and altitude set directly in XR and streamed to the Omniverse simulation via a structured command/telemetry layer.</p>
-        <div class="tags"><span class="tag-pill">XR / visionOS</span><span class="tag-pill">Remote Control</span></div>
-      </div>
-    </div>
+    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/omnicool-pod.jpg" alt="OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)" loading="lazy"></div><div class="project-body"><h4>OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)</h4><p>Developing system-level thermal-hydraulic models for a 1 MW-class two-phase direct-to-chip data center cooling system, with current work focused on a 250 kW unit. Integrating vendor hardware information, equipment performance data, experimental measurements, and system requirements into physics-based Flow Network Models.</p><div class="tags"><span class="tag-pill">ARPA-E</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Flow Network Modeling</span><span class="tag-pill">System Integration</span></div></div></div>
+    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/digital-twin.jpg" alt="Digital Twin — NVIDIA Omniverse" loading="lazy"></div><div class="project-body"><h4>Digital Twin — NVIDIA Omniverse</h4><p>Developed a physics-based Digital Twin architecture coupling thermal-fluid system simulation with telemetry, parametric controls, and 3D visualization for monitoring and analysis of data center cooling systems.</p><div class="tags"><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Digital Twin</span><span class="tag-pill">Telemetry</span><span class="tag-pill">3D Visualization</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>ES2 Project 5.1 — Single-Phase vs. Two-Phase Data Center Cooling</h4><p>Performed comparative thermal-fluid simulations of single-phase and two-phase data center cooling architectures to evaluate thermal response, cooling performance, flow behavior, and system-level operating characteristics under varying heat loads.</p><div class="tags"><span class="tag-pill">ES2</span><span class="tag-pill">Thermal-Fluid Systems</span><span class="tag-pill">System Comparison</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Two-Phase Data Center Component Library — Flownex</h4><p>Developed a dedicated two-phase data center cooling component library in the Flownex Simulation Environment, including cold plates, quick disconnects, flow regulators, and heat exchangers. Developed and validated component models using experimental data and established two-phase heat-transfer and pressure-drop correlations.</p><div class="tags"><span class="tag-pill">Flownex</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Component Modeling</span><span class="tag-pill">Validation</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Thermal-Fluid Experimental Test Bench</h4><p>Designed and constructed a thermal-fluid experimental bench for testing and characterization of cold-plate geometries, including skived-fin, porous-foam, and gyroid structures. Performed flow-loop assembly, sensor installation and wiring, instrumentation, measurement-system setup, and data acquisition.</p><div class="tags"><span class="tag-pill">Experimental Testing</span><span class="tag-pill">Cold Plates</span><span class="tag-pill">Instrumentation</span><span class="tag-pill">Validation</span></div></div></div>
   </div>
 </section>
 
@@ -1257,55 +1206,6 @@
   </div>
   <div id="events-list" class="events-list"></div>
   <!-- TO ADD PHOTOS: drop image files into personal-website/images/events/, then add a line to the matching event's `photos` array in the EVENTS config near the bottom of this file, e.g. { src: "images/events/ces-booth.jpg", caption: "At the ARPA-E booth" } -->
-</section>
-
-<section id="tools">
-  <div class="section-head">
-    <span class="tag">Build</span>
-    <h2>Calculators &amp; Tools</h2>
-  </div>
-  <div class="tool-grid">
-    <a class="tool-card" href="tools/heat-transfer-calculator.html">
-      <div class="icon">🌡️</div>
-      <h4>Heat Transfer Calculator</h4>
-      <p>Quick conduction/convection Q calculations from geometry and material inputs.</p>
-      <span class="tool-status">Coming soon</span>
-    </a>
-    <a class="tool-card" href="tools/reynolds-calculator.html">
-      <div class="icon">🌀</div>
-      <h4>Reynolds Number Tool</h4>
-      <p>Determine flow regime from velocity, characteristic length, and fluid properties.</p>
-      <span class="tool-status">Coming soon</span>
-    </a>
-    <a class="tool-card" href="tools/unit-converter.html">
-      <div class="icon">🔁</div>
-      <h4>Engineering Unit Converter</h4>
-      <p>Convert between SI and imperial units for thermal and fluid quantities.</p>
-      <span class="tool-status">Coming soon</span>
-    </a>
-  </div>
-  <!-- Each card links to a standalone page in personal-website/tools/. Build a tool as its own HTML file (e.g. heat-transfer-calculator.html) and it goes live automatically — no changes needed here. -->
-</section>
-
-<section id="videos">
-  <div class="section-head">
-    <span class="tag">Watch</span>
-    <h2>Simulation &amp; Demo Videos</h2>
-  </div>
-  <div class="video-grid">
-    <div class="video-card">
-      <div class="video-frame">
-        <video controls preload="none">
-          <source src="videos/omnicool.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <h4>OMNICOOL Digital Twin Demo</h4>
-        <p>Walkthrough of the NVIDIA Omniverse Digital Twin for the OMNICOOL two-phase data center cooling system — coupling Flow Network Modeling with CFD, live telemetry, and interactive control.</p>
-      </div>
-    </div>
-    <!-- To add another video: copy the .video-card block above, then set its <source src> to a file in personal-website/videos/ and update the title/description. -->
-  </div>
 </section>
 
 <section id="contact">
@@ -1325,7 +1225,7 @@
 </section>
 
 <footer>
-  © 2026 Reza Goharimehr. Built with curiosity for thermal science and engineering.
+  © 2026 Reza Goharimehr · Villanova University
 </footer>
 
 <div class="theme-switcher" role="group" aria-label="Color theme">
@@ -1417,7 +1317,7 @@
     // --- Scroll reveal ---
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if('IntersectionObserver' in window && !reduce){
-      var sel = '.section-head, .research-card, .project-card, .event-block, .pub-item, .tl-item, .tool-card, .video-card, .contact-box';
+      var sel = '.section-head, .research-card, .project-card, .event-block, .pub-item, .tl-item, .video-feature, .video-card, .contact-box';
       var ro = new IntersectionObserver(function(entries, obs){
         entries.forEach(function(e){
           if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
