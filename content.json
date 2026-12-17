@@ -272,6 +272,97 @@
     ],
     "image": ""
   },
+  "software": {
+    "tag": "Open source",
+    "title": "Code & Software",
+    "profileUrl": "https://github.com/RGoharimehr",
+    "items": [
+      {
+        "name": "omni.fmi",
+        "url": "https://github.com/RGoharimehr/omni.fmi",
+        "lang": "Python",
+        "license": "Apache-2.0",
+        "desc": "FMI/FMU co-simulation on OpenUSD inside NVIDIA Omniverse Kit. Reads FMUs declared on a USD stage, steps them with FMPy and routes values between USD attributes and FMU variables — an engine-agnostic path for Flownex-driven digital twins.",
+        "tags": [
+          "Omniverse Kit",
+          "OpenUSD",
+          "FMI / FMU"
+        ]
+      },
+      {
+        "name": "omni.fastcolor",
+        "url": "https://github.com/RGoharimehr/omni.fastcolor",
+        "lang": "Python",
+        "license": "Apache-2.0",
+        "desc": "Fast, dependency-free scalar-to-color for OpenUSD prims. Colors parts of a scene by temperature, pressure or any simulation output; works as an Omniverse Kit extension or a plain Python library.",
+        "tags": [
+          "Omniverse Kit",
+          "OpenUSD",
+          "Visualization"
+        ]
+      },
+      {
+        "name": "Liquid Cooling RD Studio",
+        "url": "https://github.com/RGoharimehr/liquid-cooling-rd-studio",
+        "lang": "Python",
+        "license": "",
+        "desc": "Parameter-driven reference design for liquid-cooled data centers — chiller plant to facility water to CDU to direct-to-chip racks — with preliminary sizing, a browser 3D model and IFC4 / PCF / Revit handoff.",
+        "tags": [
+          "Data Center Cooling",
+          "Reference Design",
+          "BIM"
+        ]
+      },
+      {
+        "name": "Data Center Equipment Finder",
+        "url": "https://github.com/RGoharimehr/DATA-CENTER-EQUIPMENT-FINDER",
+        "demo": "https://rgoharimehr.github.io/DATA-CENTER-EQUIPMENT-FINDER/",
+        "lang": "Python",
+        "license": "",
+        "desc": "Find data center cooling equipment by size, connection compatibility, flow coefficient and capacity. Python package, CLI, web UI and JSON API, with PDF-to-catalogue ingestion.",
+        "tags": [
+          "Equipment Selection",
+          "CLI",
+          "Web App"
+        ]
+      },
+      {
+        "name": "Omniverse WebRTC Monitor",
+        "url": "https://github.com/RGoharimehr/webrtc-react",
+        "lang": "Python",
+        "license": "",
+        "desc": "React engineering dashboard over a live WebRTC stream of NVIDIA Omniverse, with a Python bridge that connects the UI to Flownex, Ansys, Kit or any solver over JSON WebSockets.",
+        "tags": [
+          "React",
+          "WebRTC",
+          "Digital Twin"
+        ]
+      },
+      {
+        "name": "metareader",
+        "url": "https://github.com/RGoharimehr/metareader",
+        "lang": "Python",
+        "license": "Apache-2.0",
+        "desc": "Pull values by identifier and variable from large Excel, CSV and Parquet datasets, fast — indexed lookups, column-only reads, caching, and reads even while Excel has the file open.",
+        "tags": [
+          "Data Processing",
+          "Excel / Parquet"
+        ]
+      },
+      {
+        "name": "LATFS Lab Website",
+        "url": "https://github.com/RGoharimehr/ortegalab",
+        "lang": "JavaScript",
+        "license": "",
+        "desc": "Public website, content management and internal platform for the Laboratory for Advanced Thermal and Fluid Systems at Villanova University (Express, SQLite, browser JavaScript).",
+        "tags": [
+          "Web Platform",
+          "Node.js"
+        ]
+      }
+    ],
+    "image": ""
+  },
   "events": {
     "tag": "On the road",
     "title": "Conferences & Exhibitions",

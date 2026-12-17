@@ -159,6 +159,24 @@
       }
     }
 
+    /* ---- Code & Software ---- */
+    if (c.software) {
+      head("#code", c.software.tag, c.software.title);
+      var cg = q("#code .code-grid");
+      if (cg && c.software.items) {
+        cg.innerHTML = "";
+        c.software.items.forEach(function (x) {
+          var tags = (x.tags || []).map(function (t) { return '<span class="tag-pill">' + esc(t) + "</span>"; }).join("");
+          var lic = x.license ? " · " + esc(x.license) : "";
+          var demo = x.demo ? '<a class="code-link" href="' + esc(x.demo) + '" target="_blank" rel="noopener">Live demo →</a>' : "";
+          cg.appendChild(el("div", "code-card",
+            '<div class="code-top"><span class="code-icon" aria-hidden="true">{ }</span><span class="code-lang">' + esc(x.lang) + lic + "</span></div>" +
+            '<h4><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a></h4><p>" + esc(x.desc) + "</p>" +
+            '<div class="tags">' + tags + '</div><div class="code-links"><a class="code-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">View on GitHub →</a>' + demo + "</div>"));
+        });
+      }
+    }
+
     /* ---- Events (with lightbox) ---- */
     if (c.events) {
       head("#events", c.events.tag, c.events.title);
