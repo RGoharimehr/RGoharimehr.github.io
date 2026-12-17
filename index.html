@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reza Goharimehr — Thermal Scientist &amp; Engineer</title>
-<meta name="description" content="Reza Goharimehr is a graduate researcher at Villanova University developing Flow Network Models and NVIDIA Omniverse Digital Twins for large-scale data center liquid cooling, in collaboration with NVIDIA and Vertiv on the ARPA-E OMNICOOL project.">
+<meta name="description" content="Reza Goharimehr is a Ph.D. researcher at Villanova University building physics-based Digital Twins and Flow Network Models of liquid-cooled AI and data center infrastructure, and Digital Twin Lead on the DOE ARPA-E OMNICOOL program.">
 <meta name="keywords" content="Reza Goharimehr, thermal engineer, Villanova University, Flow Network Modeling, Digital Twin, data center cooling, two-phase cooling, direct-to-chip cooling, NVIDIA Omniverse, Flownex, OMNICOOL, ARPA-E">
 <meta name="author" content="Reza Goharimehr">
 <meta name="robots" content="index, follow">
@@ -893,6 +893,8 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
   }
   .video-grid:empty{ display:none; }
+  .video-feature .video-body p.video-credit{ font-size:0.78rem; color: var(--text-dim); margin:14px 0 0; font-style:italic; }
+  .project-meta{ font-size:0.74rem; text-transform:uppercase; letter-spacing:1px; color: var(--accent-2); margin-bottom:6px; }
   .video-body h4{ font-size:1rem; margin-bottom:6px; }
   .video-body p{ color: var(--text-dim); font-size:0.85rem; }
   .video-note{
@@ -1032,7 +1034,7 @@
     <span class="eyebrow">Villanova University · Laboratory for Advanced Thermal and Fluid Systems</span>
     <h1>Reza Goharimehr<br><span class="accent">Thermal Scientist &amp; Engineer</span></h1>
     <p class="lead">
-      I develop Flow Network Models and physics-based Digital Twins for large-scale data center cooling systems, with current work focused on two-phase direct-to-chip cooling, system integration, experimental validation, and thermal-hydraulic modeling.
+      I build physics-based Digital Twins and Flow Network Models of liquid-cooled AI and data center infrastructure, from cold plates to heat rejection, and validate them against experiments. I serve as Digital Twin Lead on the DOE ARPA-E OMNICOOL 1 MW-class two-phase cooling program.
     </p>
     <div class="btn-row">
       <a href="#videos" class="btn btn-primary">Watch the Digital Twin</a>
@@ -1057,12 +1059,8 @@
       <h2>About Me</h2>
     </div>
     <div class="about-copy">
-      <p>
-        I'm a Ph.D. student in Mechanical Engineering at Villanova University, working in the Laboratory for Advanced Thermal and Fluid Systems. My research focuses on Flow Network Modeling, thermal-fluid system analysis, experimental validation, and Digital Twin development for large-scale, high-power data center cooling systems.
-      </p>
-      <p>
-        My current work spans two-phase cooling component modeling in Flownex, system-level integration of vendor hardware and experimental data, and interactive Digital Twin development in NVIDIA Omniverse.
-      </p>
+      <p>I'm a Ph.D. researcher in Mechanical Engineering at Villanova University, in the Laboratory for Advanced Thermal and Fluid Systems (advisor: Dr. Alfonso Ortega). My work focuses on physics-based digital twins of liquid-cooled AI and data center infrastructure.</p>
+      <p>I build system-level thermal-fluid models of single-phase and two-phase cooling systems, validate them against experimental measurements and CFD, and connect them to NVIDIA Omniverse for interactive visualization. I serve as Digital Twin Lead on the DOE ARPA-E OMNICOOL program with industry partners including NVIDIA, Vertiv and Boyd Corporation.</p>
     </div>
   </div>
   <span class="about-video-badge">OMNICOOL Digital Twin · live simulation</span>
@@ -1082,9 +1080,10 @@
     <div class="video-body">
       <span class="video-kicker">NVIDIA Omniverse · Flownex · ARPA-E OMNICOOL</span>
       <h3>A physics-based Digital Twin of a 250 kW two-phase cooling POD</h3>
-      <p>A guided walkthrough of the OMNICOOL Digital Twin I built in NVIDIA Omniverse. It couples a physics-based Flow Network Model with CFD-based surrogate models to give fast, interactive predictions for the whole cooling system, from the rooftop heat-rejection unit down to the cold plates on each server.</p>
-      <ul class="video-highlights"><li>Flow Network Model of the full two-phase loop drives the 3D scene</li><li>CFD surrogate models for airflow and heat rejection</li><li>Walks through racks, cold plates, manifolds, separator and pumps</li><li>Live readouts of cooling power, IT load and PUE</li></ul>
+      <p>A guided walkthrough of the OMNICOOL Digital Twin, which I lead. A physics-based Flownex Flow Network Model of the full two-phase loop drives the NVIDIA Omniverse scene through a bidirectional coupling I built, covering the whole system from the rooftop heat-rejection unit down to the cold plates on each server.</p>
+      <ul class="video-highlights"><li>Bidirectional coupling between the Flownex system model and NVIDIA Omniverse</li><li>Component models for pumps, fans, heat exchangers, cold plates and manifolds</li><li>Walks through racks, cold plates, manifolds, separator and pumps</li><li>Visualization on Apple Vision Pro; FMU-based connection in development</li></ul>
       <div class="tags"><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">OpenUSD</span><span class="tag-pill">Flownex</span><span class="tag-pill">Digital Twin</span></div>
+      <p class="video-credit">CFD airflow visualizations in the video were developed by project partners.</p>
     </div>
   </div>
   <div class="video-grid">
@@ -1124,20 +1123,20 @@
   </div>
   <div class="about-grid">
     <div>
-      <h4 class="skills-label">Thermal &amp; Hardware Engineering</h4>
-      <div class="tags"><span class="tag-pill">Thermal management</span><span class="tag-pill">Heat transfer</span><span class="tag-pill">Fluid flow</span><span class="tag-pill">Two-phase cooling</span><span class="tag-pill">Data center cooling systems</span><span class="tag-pill">Thermal-hydraulic system analysis</span><span class="tag-pill">Component characterization</span><span class="tag-pill">Heat-exchanger analysis</span><span class="tag-pill">Cooling-loop design</span></div>
+      <h4 class="skills-label">Digital Twins &amp; Simulation</h4>
+      <div class="tags"><span class="tag-pill">Physics-based digital twins</span><span class="tag-pill">Flow Network Modeling (FNM)</span><span class="tag-pill">1-D steady &amp; transient thermal-fluid simulation</span><span class="tag-pill">Computational Fluid Dynamics (CFD)</span><span class="tag-pill">FMU co-simulation</span><span class="tag-pill">Model validation against test data</span><span class="tag-pill">Parametric &amp; sensitivity studies</span><span class="tag-pill">Surrogate modeling</span><span class="tag-pill">Design optimization</span></div>
     </div>
     <div>
-      <h4 class="skills-label">CFD &amp; Numerical Modeling</h4>
-      <div class="tags"><span class="tag-pill">Computational Fluid Dynamics</span><span class="tag-pill">Flow Network Modeling</span><span class="tag-pill">Multiphase flow</span><span class="tag-pill">Numerical validation</span><span class="tag-pill">Mesh convergence studies</span><span class="tag-pill">Lattice Boltzmann methods</span><span class="tag-pill">Surrogate modeling</span><span class="tag-pill">Design optimization</span></div>
+      <h4 class="skills-label">Thermal &amp; Fluid Engineering</h4>
+      <div class="tags"><span class="tag-pill">Heat transfer</span><span class="tag-pill">Thermodynamics</span><span class="tag-pill">Fluid mechanics</span><span class="tag-pill">Multiphase &amp; two-phase flow</span><span class="tag-pill">Data center cooling</span><span class="tag-pill">Cold plates</span><span class="tag-pill">Manifolds</span><span class="tag-pill">Heat exchangers</span><span class="tag-pill">Pumps &amp; fans</span><span class="tag-pill">Pressure-drop &amp; flow-distribution analysis</span></div>
     </div>
     <div>
-      <h4 class="skills-label">Experimental &amp; Laboratory Testing</h4>
-      <div class="tags"><span class="tag-pill">Thermal-fluid testing</span><span class="tag-pill">Flow-loop design and construction</span><span class="tag-pill">Sensor installation and wiring</span><span class="tag-pill">Instrumentation</span><span class="tag-pill">Temperature and pressure measurement</span><span class="tag-pill">Flow measurement</span><span class="tag-pill">Data acquisition</span><span class="tag-pill">Model-to-test correlation</span></div>
+      <h4 class="skills-label">Experimental Methods</h4>
+      <div class="tags"><span class="tag-pill">Thermal-fluid testing</span><span class="tag-pill">Flow-loop design &amp; construction</span><span class="tag-pill">Sensor installation &amp; wiring</span><span class="tag-pill">Temperature, pressure &amp; flow measurement</span><span class="tag-pill">Data acquisition</span><span class="tag-pill">Model-to-test correlation</span></div>
     </div>
     <div>
       <h4 class="skills-label">Software &amp; Programming</h4>
-      <div class="tags"><span class="tag-pill">Ansys Fluent</span><span class="tag-pill">Ansys CFX</span><span class="tag-pill">Ansys Workbench</span><span class="tag-pill">Flownex SE</span><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Tecplot</span><span class="tag-pill">ParaView</span><span class="tag-pill">Python</span><span class="tag-pill">MATLAB</span><span class="tag-pill">FORTRAN</span><span class="tag-pill">C#</span></div>
+      <div class="tags"><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Flownex SE</span><span class="tag-pill">Ansys Fluent</span><span class="tag-pill">Ansys CFX</span><span class="tag-pill">Ansys Workbench</span><span class="tag-pill">COMSOL Multiphysics</span><span class="tag-pill">Tecplot</span><span class="tag-pill">ParaView</span><span class="tag-pill">Python (CoolProp)</span><span class="tag-pill">MATLAB</span><span class="tag-pill">FORTRAN</span><span class="tag-pill">C#</span></div>
     </div>
   </div>
 </section>
@@ -1148,6 +1147,7 @@
     <h2>Publications &amp; Reports</h2>
   </div>
   <div class="pub-list">
+    <div class="pub-item"><div class="pub-year">2027</div><div><h4>Experimental Validation of a System-Level Flow Network Model for a 1 MW-Class Two-Phase Refrigerant-to-Air Direct-to-Chip Cooling System</h4><p>A. Heydari, <strong>R. Goharimehr</strong>, S. Escobar, G. Busch, V. Britz, A. Ortega, Y. Manaserh, N. Fallahtafti, J. Hatfield, J. Marsala — Manuscript submitted to IEEE ITherm 2027.</p></div></div>
     <div class="pub-item"><div class="pub-year">2026</div><div><h4>Development of a Flow Network Modeling Approach for End-to-End Data Center Direct-to-Chip Two-Phase Cooling Systems</h4><p>A. Heydari, <strong>R. Goharimehr*</strong>, A. Ortega, M. Mehrabikermani, Y. Manaserh, V. Britz, M. Venter — 42nd Semiconductor Thermal Measurement, Modeling &amp; Management Symposium (SEMI-THERM), San Jose, CA, March 2026. (*Corresponding author)</p></div></div>
     <div class="pub-item"><div class="pub-year">2024</div><div><h4>Studying a droplet impaction on a vibrating porous medium</h4><p>E. Ezzatneshan, R. Sadraei, <strong>R. Goharimehr</strong> — Engineering Applications of Computational Fluid Mechanics, 18(1), 2410360.</p></div></div>
     <div class="pub-item"><div class="pub-year">2021</div><div><h4>Study of fingering dynamics of two immiscible fluids in a homogeneous porous medium with considering wettability effects using a pore-scale multicomponent lattice Boltzmann model</h4><p>E. Ezzatneshan, <strong>R. Goharimehr</strong> — European Journal of Computational Mechanics, 30(4–6).</p></div></div>
@@ -1169,8 +1169,8 @@
     <div>
       <h3 class="timeline-label">Experience</h3>
       <div class="timeline">
-        <div class="tl-item"><div class="meta">Jan 2024 — Present</div><h4>Ph.D. Student Research Assistant · Villanova University</h4><p>Laboratory for Advanced Thermal and Fluid Systems. Conduct thermal-fluid modeling, system integration, experimental validation, and engineering analysis for large-scale data center cooling systems; work directly with academic and industry partners on component development and system-level simulation.</p></div>
-        <div class="tl-item"><div class="meta">Sep 2022 — Jan 2024</div><h4>Teaching Assistant · Binghamton University</h4><p>Thomas J. Watson College of Engineering and Applied Science. Provided instructional and laboratory support for engineering courses, including technical materials, student assistance, and computational or laboratory instruction.</p></div>
+        <div class="tl-item"><div class="meta">Jan 2024 — Present</div><h4>Ph.D. Student Research Assistant · Villanova University</h4><p>Laboratory for Advanced Thermal and Fluid Systems. Develop digital twins and 1-D flow network models of large-scale data center liquid cooling systems, translating physical hardware and experimental systems into validated computational models. Digital Twin Lead on the DOE ARPA-E OMNICOOL program, working with academic and industry teams.</p></div>
+        <div class="tl-item"><div class="meta">Sep 2022 — Jan 2024</div><h4>Teaching Assistant · Binghamton University</h4><p>Thomas J. Watson College of Engineering and Applied Science. Provided instructional and laboratory support for engineering courses, including preparation of technical materials, student assistance, and computational or laboratory instruction.</p></div>
         <div class="tl-item"><div class="meta">Jun 2018 — Aug 2022</div><h4>Research Assistant · Multiphase Flow Laboratory, Shahid Beheshti University</h4><p>Developed numerical models for multiphase and multicomponent flow using lattice Boltzmann methods, investigating fluid transport, interfacial dynamics, wettability, and flow through porous media.</p></div>
       </div>
     </div>
@@ -1191,11 +1191,12 @@
     <h2>Projects</h2>
   </div>
   <div class="project-grid">
-    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/omnicool-pod.jpg" alt="OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)" loading="lazy"></div><div class="project-body"><h4>OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)</h4><p>Developing system-level thermal-hydraulic models for a 1 MW-class two-phase direct-to-chip data center cooling system, with current work focused on a 250 kW unit. Integrating vendor hardware information, equipment performance data, experimental measurements, and system requirements into physics-based Flow Network Models.</p><div class="tags"><span class="tag-pill">ARPA-E</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Flow Network Modeling</span><span class="tag-pill">System Integration</span></div></div></div>
-    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/digital-twin.jpg" alt="Digital Twin — NVIDIA Omniverse" loading="lazy"></div><div class="project-body"><h4>Digital Twin — NVIDIA Omniverse</h4><p>Developed a physics-based Digital Twin architecture coupling thermal-fluid system simulation with telemetry, parametric controls, and 3D visualization for monitoring and analysis of data center cooling systems.</p><div class="tags"><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Digital Twin</span><span class="tag-pill">Telemetry</span><span class="tag-pill">3D Visualization</span></div></div></div>
-    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>ES2 Project 5.1 — Single-Phase vs. Two-Phase Data Center Cooling</h4><p>Performed comparative thermal-fluid simulations of single-phase and two-phase data center cooling architectures to evaluate thermal response, cooling performance, flow behavior, and system-level operating characteristics under varying heat loads.</p><div class="tags"><span class="tag-pill">ES2</span><span class="tag-pill">Thermal-Fluid Systems</span><span class="tag-pill">System Comparison</span></div></div></div>
-    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Two-Phase Data Center Component Library — Flownex</h4><p>Developed a dedicated two-phase data center cooling component library in the Flownex Simulation Environment, including cold plates, quick disconnects, flow regulators, and heat exchangers. Developed and validated component models using experimental data and established two-phase heat-transfer and pressure-drop correlations.</p><div class="tags"><span class="tag-pill">Flownex</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Component Modeling</span><span class="tag-pill">Validation</span></div></div></div>
-    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Thermal-Fluid Experimental Test Bench</h4><p>Designed and constructed a thermal-fluid experimental bench for testing and characterization of cold-plate geometries, including skived-fin, porous-foam, and gyroid structures. Performed flow-loop assembly, sensor installation and wiring, instrumentation, measurement-system setup, and data acquisition.</p><div class="tags"><span class="tag-pill">Experimental Testing</span><span class="tag-pill">Cold Plates</span><span class="tag-pill">Instrumentation</span><span class="tag-pill">Validation</span></div></div></div>
+    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/omnicool-pod.jpg" alt="OMNICOOL Digital Twin — 1 MW-Class Two-Phase Cooling System (DOE ARPA-E)" loading="lazy"></div><div class="project-body"><div class="project-meta">Aug 2025 — Present</div><h4>OMNICOOL Digital Twin — 1 MW-Class Two-Phase Cooling System (DOE ARPA-E)</h4><p>Digital twin of a two-phase refrigerant-to-air direct-to-chip cooling system, built on a system-level flow network model and validated against experiments. Built a bidirectional Flownex–NVIDIA Omniverse coupling with Apple Vision Pro visualization, developed component and system models for pumps, fans, heat exchangers, cold plates and manifolds, and compared predictions with measurements (submitted to IEEE ITherm 2027).</p><div class="tags"><span class="tag-pill">DOE ARPA-E</span><span class="tag-pill">Digital Twin</span><span class="tag-pill">Flownex</span><span class="tag-pill">NVIDIA Omniverse</span><span class="tag-pill">Validation</span></div></div></div>
+    <div class="project-card"><div class="project-thumb has-img"><img src="images/projects/digital-twin.jpg" alt="Two-Phase Data Center Component Library — Flownex" loading="lazy"></div><div class="project-body"><h4>Two-Phase Data Center Component Library — Flownex</h4><p>Two-phase cooling component library in Flownex SE, including cold plates, quick disconnects, flow regulators and heat exchangers. Component models validated with data from a highly instrumented two-phase rack at Villanova University, with established two-phase heat-transfer and pressure-drop correlations.</p><div class="tags"><span class="tag-pill">Flownex</span><span class="tag-pill">Two-Phase Cooling</span><span class="tag-pill">Component Modeling</span><span class="tag-pill">Validation</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><div class="project-meta">Jul 2026 — Present</div><h4>ES2 Project 5.1 — Digital Twins of Large-Scale Data Center Liquid Cooling Systems</h4><p>Developing end-to-end Flow Network Models of single-phase and two-phase liquid-cooling architectures to evaluate thermal response, flow behavior and cooling performance under varying heat loads.</p><div class="tags"><span class="tag-pill">NSF ES2</span><span class="tag-pill">Flow Network Modeling</span><span class="tag-pill">Single- vs. Two-Phase</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Thermal-Fluid Test Bench for Cold-Plate Characterization</h4><p>Designed and built a thermal-fluid test bench for thermal and hydraulic characterization of skived-fin, porous-foam and gyroid cold plates, including flow-loop assembly, sensor installation and wiring, instrumentation and data acquisition to support model validation.</p><div class="tags"><span class="tag-pill">Experimental Testing</span><span class="tag-pill">Cold Plates</span><span class="tag-pill">Instrumentation</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Computational Fluid Dynamics Studies — Ansys Fluent &amp; COMSOL</h4><p>Friction-factor characterization of a corrugated hose in Ansys Fluent, and porous-media modeling of cold-plate characteristics in COMSOL using one-equation and two-equation energy models.</p><div class="tags"><span class="tag-pill">Ansys Fluent</span><span class="tag-pill">COMSOL</span><span class="tag-pill">Porous Media</span></div></div></div>
+    <div class="project-card"><div class="project-thumb"></div><div class="project-body"><h4>Multiphase Flow &amp; Porous-Media Modeling — Lattice Boltzmann Method</h4><p>Pore-scale lattice Boltzmann models of multiphase and multicomponent flow, investigating interfacial dynamics, wettability effects and liquid transport through porous media.</p><div class="tags"><span class="tag-pill">Lattice Boltzmann</span><span class="tag-pill">Multiphase Flow</span><span class="tag-pill">FORTRAN</span></div></div></div>
   </div>
 </section>
 

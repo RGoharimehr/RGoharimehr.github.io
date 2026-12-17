@@ -154,7 +154,7 @@
             (p.thumb
               ? '<div class="project-thumb has-img"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" loading="lazy"></div>'
               : '<div class="project-thumb"></div>') +
-            '<div class="project-body"><h4>' + esc(p.title) + "</h4><p>" + esc(p.text) + '</p><div class="tags">' + tags + "</div></div>"));
+            '<div class="project-body">' + (p.meta ? '<div class="project-meta">' + esc(p.meta) + "</div>" : "") + "<h4>" + esc(p.title) + "</h4><p>" + esc(p.text) + '</p><div class="tags">' + tags + "</div></div>"));
         });
       }
     }
@@ -211,7 +211,8 @@
               '<div class="video-body">' + (v.kicker ? '<span class="video-kicker">' + esc(v.kicker) + "</span>" : "") +
               "<h3>" + esc(v.title) + "</h3><p>" + esc(v.desc) + "</p>" +
               (hl ? '<ul class="video-highlights">' + hl + "</ul>" : "") +
-              (tg ? '<div class="tags">' + tg + "</div>" : "") + "</div>";
+              (tg ? '<div class="tags">' + tg + "</div>" : "") +
+              (v.note ? '<p class="video-credit">' + esc(v.note) + "</p>" : "") + "</div>";
             return;
           }
           vg.appendChild(el("div", "video-card",

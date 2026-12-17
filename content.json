@@ -3,7 +3,7 @@
     "eyebrow": "Villanova University · Laboratory for Advanced Thermal and Fluid Systems",
     "name": "Reza Goharimehr",
     "titleAccent": "Thermal Scientist & Engineer",
-    "lead": "I develop Flow Network Models and physics-based Digital Twins for large-scale data center cooling systems, with current work focused on two-phase direct-to-chip cooling, system integration, experimental validation, and thermal-hydraulic modeling.",
+    "lead": "I build physics-based Digital Twins and Flow Network Models of liquid-cooled AI and data center infrastructure, from cold plates to heat rejection, and validate them against experiments. I serve as Digital Twin Lead on the DOE ARPA-E OMNICOOL 1 MW-class two-phase cooling program.",
     "primaryBtnText": "Watch the Digital Twin",
     "primaryBtnHref": "#videos",
     "cvBtnText": "View / Download CV",
@@ -15,8 +15,8 @@
     "tag": "Who I am",
     "title": "About Me",
     "paragraphs": [
-      "I'm a Ph.D. student in Mechanical Engineering at Villanova University, working in the Laboratory for Advanced Thermal and Fluid Systems. My research focuses on Flow Network Modeling, thermal-fluid system analysis, experimental validation, and Digital Twin development for large-scale, high-power data center cooling systems.",
-      "My current work spans two-phase cooling component modeling in Flownex, system-level integration of vendor hardware and experimental data, and interactive Digital Twin development in NVIDIA Omniverse."
+      "I'm a Ph.D. researcher in Mechanical Engineering at Villanova University, in the Laboratory for Advanced Thermal and Fluid Systems (advisor: Dr. Alfonso Ortega). My work focuses on physics-based digital twins of liquid-cooled AI and data center infrastructure.",
+      "I build system-level thermal-fluid models of single-phase and two-phase cooling systems, validate them against experimental measurements and CFD, and connect them to NVIDIA Omniverse for interactive visualization. I serve as Digital Twin Lead on the DOE ARPA-E OMNICOOL program with industry partners including NVIDIA, Vertiv and Boyd Corporation."
     ],
     "badge": "OMNICOOL Digital Twin · live simulation",
     "image": ""
@@ -63,41 +63,41 @@
     "title": "Skills & Software",
     "groups": [
       {
-        "label": "Thermal & Hardware Engineering",
+        "label": "Digital Twins & Simulation",
         "items": [
-          "Thermal management",
-          "Heat transfer",
-          "Fluid flow",
-          "Two-phase cooling",
-          "Data center cooling systems",
-          "Thermal-hydraulic system analysis",
-          "Component characterization",
-          "Heat-exchanger analysis",
-          "Cooling-loop design"
-        ]
-      },
-      {
-        "label": "CFD & Numerical Modeling",
-        "items": [
-          "Computational Fluid Dynamics",
-          "Flow Network Modeling",
-          "Multiphase flow",
-          "Numerical validation",
-          "Mesh convergence studies",
-          "Lattice Boltzmann methods",
+          "Physics-based digital twins",
+          "Flow Network Modeling (FNM)",
+          "1-D steady & transient thermal-fluid simulation",
+          "Computational Fluid Dynamics (CFD)",
+          "FMU co-simulation",
+          "Model validation against test data",
+          "Parametric & sensitivity studies",
           "Surrogate modeling",
           "Design optimization"
         ]
       },
       {
-        "label": "Experimental & Laboratory Testing",
+        "label": "Thermal & Fluid Engineering",
+        "items": [
+          "Heat transfer",
+          "Thermodynamics",
+          "Fluid mechanics",
+          "Multiphase & two-phase flow",
+          "Data center cooling",
+          "Cold plates",
+          "Manifolds",
+          "Heat exchangers",
+          "Pumps & fans",
+          "Pressure-drop & flow-distribution analysis"
+        ]
+      },
+      {
+        "label": "Experimental Methods",
         "items": [
           "Thermal-fluid testing",
-          "Flow-loop design and construction",
-          "Sensor installation and wiring",
-          "Instrumentation",
-          "Temperature and pressure measurement",
-          "Flow measurement",
+          "Flow-loop design & construction",
+          "Sensor installation & wiring",
+          "Temperature, pressure & flow measurement",
           "Data acquisition",
           "Model-to-test correlation"
         ]
@@ -105,14 +105,15 @@
       {
         "label": "Software & Programming",
         "items": [
+          "NVIDIA Omniverse",
+          "Flownex SE",
           "Ansys Fluent",
           "Ansys CFX",
           "Ansys Workbench",
-          "Flownex SE",
-          "NVIDIA Omniverse",
+          "COMSOL Multiphysics",
           "Tecplot",
           "ParaView",
-          "Python",
+          "Python (CoolProp)",
           "MATLAB",
           "FORTRAN",
           "C#"
@@ -126,6 +127,11 @@
     "title": "Publications & Reports",
     "scholarUrl": "https://scholar.google.com/citations?user=eXuwz8wAAAAJ&hl=en",
     "items": [
+      {
+        "year": "2027",
+        "title": "Experimental Validation of a System-Level Flow Network Model for a 1 MW-Class Two-Phase Refrigerant-to-Air Direct-to-Chip Cooling System",
+        "authors": "A. Heydari, <strong>R. Goharimehr</strong>, S. Escobar, G. Busch, V. Britz, A. Ortega, Y. Manaserh, N. Fallahtafti, J. Hatfield, J. Marsala — Manuscript submitted to IEEE ITherm 2027."
+      },
       {
         "year": "2026",
         "title": "Development of a Flow Network Modeling Approach for End-to-End Data Center Direct-to-Chip Two-Phase Cooling Systems",
@@ -166,12 +172,12 @@
       {
         "meta": "Jan 2024 — Present",
         "title": "Ph.D. Student Research Assistant · Villanova University",
-        "text": "Laboratory for Advanced Thermal and Fluid Systems. Conduct thermal-fluid modeling, system integration, experimental validation, and engineering analysis for large-scale data center cooling systems; work directly with academic and industry partners on component development and system-level simulation."
+        "text": "Laboratory for Advanced Thermal and Fluid Systems. Develop digital twins and 1-D flow network models of large-scale data center liquid cooling systems, translating physical hardware and experimental systems into validated computational models. Digital Twin Lead on the DOE ARPA-E OMNICOOL program, working with academic and industry teams."
       },
       {
         "meta": "Sep 2022 — Jan 2024",
         "title": "Teaching Assistant · Binghamton University",
-        "text": "Thomas J. Watson College of Engineering and Applied Science. Provided instructional and laboratory support for engineering courses, including technical materials, student assistance, and computational or laboratory instruction."
+        "text": "Thomas J. Watson College of Engineering and Applied Science. Provided instructional and laboratory support for engineering courses, including preparation of technical materials, student assistance, and computational or laboratory instruction."
       },
       {
         "meta": "Jun 2018 — Aug 2022",
@@ -203,39 +209,22 @@
     "title": "Projects",
     "items": [
       {
-        "title": "OMNICOOL — 1 MW-Class Two-Phase Data Center Cooling System (ARPA-E)",
-        "text": "Developing system-level thermal-hydraulic models for a 1 MW-class two-phase direct-to-chip data center cooling system, with current work focused on a 250 kW unit. Integrating vendor hardware information, equipment performance data, experimental measurements, and system requirements into physics-based Flow Network Models.",
+        "title": "OMNICOOL Digital Twin — 1 MW-Class Two-Phase Cooling System (DOE ARPA-E)",
+        "meta": "Aug 2025 — Present",
+        "thumb": "images/projects/omnicool-pod.jpg",
+        "text": "Digital twin of a two-phase refrigerant-to-air direct-to-chip cooling system, built on a system-level flow network model and validated against experiments. Built a bidirectional Flownex–NVIDIA Omniverse coupling with Apple Vision Pro visualization, developed component and system models for pumps, fans, heat exchangers, cold plates and manifolds, and compared predictions with measurements (submitted to IEEE ITherm 2027).",
         "tags": [
-          "ARPA-E",
-          "Two-Phase Cooling",
-          "Flow Network Modeling",
-          "System Integration"
-        ],
-        "thumb": "images/projects/omnicool-pod.jpg"
-      },
-      {
-        "title": "Digital Twin — NVIDIA Omniverse",
-        "text": "Developed a physics-based Digital Twin architecture coupling thermal-fluid system simulation with telemetry, parametric controls, and 3D visualization for monitoring and analysis of data center cooling systems.",
-        "tags": [
-          "NVIDIA Omniverse",
+          "DOE ARPA-E",
           "Digital Twin",
-          "Telemetry",
-          "3D Visualization"
-        ],
-        "thumb": "images/projects/digital-twin.jpg"
-      },
-      {
-        "title": "ES2 Project 5.1 — Single-Phase vs. Two-Phase Data Center Cooling",
-        "text": "Performed comparative thermal-fluid simulations of single-phase and two-phase data center cooling architectures to evaluate thermal response, cooling performance, flow behavior, and system-level operating characteristics under varying heat loads.",
-        "tags": [
-          "ES2",
-          "Thermal-Fluid Systems",
-          "System Comparison"
+          "Flownex",
+          "NVIDIA Omniverse",
+          "Validation"
         ]
       },
       {
         "title": "Two-Phase Data Center Component Library — Flownex",
-        "text": "Developed a dedicated two-phase data center cooling component library in the Flownex Simulation Environment, including cold plates, quick disconnects, flow regulators, and heat exchangers. Developed and validated component models using experimental data and established two-phase heat-transfer and pressure-drop correlations.",
+        "thumb": "images/projects/digital-twin.jpg",
+        "text": "Two-phase cooling component library in Flownex SE, including cold plates, quick disconnects, flow regulators and heat exchangers. Component models validated with data from a highly instrumented two-phase rack at Villanova University, with established two-phase heat-transfer and pressure-drop correlations.",
         "tags": [
           "Flownex",
           "Two-Phase Cooling",
@@ -244,13 +233,40 @@
         ]
       },
       {
-        "title": "Thermal-Fluid Experimental Test Bench",
-        "text": "Designed and constructed a thermal-fluid experimental bench for testing and characterization of cold-plate geometries, including skived-fin, porous-foam, and gyroid structures. Performed flow-loop assembly, sensor installation and wiring, instrumentation, measurement-system setup, and data acquisition.",
+        "title": "ES2 Project 5.1 — Digital Twins of Large-Scale Data Center Liquid Cooling Systems",
+        "meta": "Jul 2026 — Present",
+        "text": "Developing end-to-end Flow Network Models of single-phase and two-phase liquid-cooling architectures to evaluate thermal response, flow behavior and cooling performance under varying heat loads.",
+        "tags": [
+          "NSF ES2",
+          "Flow Network Modeling",
+          "Single- vs. Two-Phase"
+        ]
+      },
+      {
+        "title": "Thermal-Fluid Test Bench for Cold-Plate Characterization",
+        "text": "Designed and built a thermal-fluid test bench for thermal and hydraulic characterization of skived-fin, porous-foam and gyroid cold plates, including flow-loop assembly, sensor installation and wiring, instrumentation and data acquisition to support model validation.",
         "tags": [
           "Experimental Testing",
           "Cold Plates",
-          "Instrumentation",
-          "Validation"
+          "Instrumentation"
+        ]
+      },
+      {
+        "title": "Computational Fluid Dynamics Studies — Ansys Fluent & COMSOL",
+        "text": "Friction-factor characterization of a corrugated hose in Ansys Fluent, and porous-media modeling of cold-plate characteristics in COMSOL using one-equation and two-equation energy models.",
+        "tags": [
+          "Ansys Fluent",
+          "COMSOL",
+          "Porous Media"
+        ]
+      },
+      {
+        "title": "Multiphase Flow & Porous-Media Modeling — Lattice Boltzmann Method",
+        "text": "Pore-scale lattice Boltzmann models of multiphase and multicomponent flow, investigating interfacial dynamics, wettability effects and liquid transport through porous media.",
+        "tags": [
+          "Lattice Boltzmann",
+          "Multiphase Flow",
+          "FORTRAN"
         ]
       }
     ],
@@ -296,19 +312,20 @@
         "poster": "images/omnicool-digital-twin-poster.jpg",
         "kicker": "NVIDIA Omniverse · Flownex · ARPA-E OMNICOOL",
         "title": "A physics-based Digital Twin of a 250 kW two-phase cooling POD",
-        "desc": "A guided walkthrough of the OMNICOOL Digital Twin I built in NVIDIA Omniverse. It couples a physics-based Flow Network Model with CFD-based surrogate models to give fast, interactive predictions for the whole cooling system, from the rooftop heat-rejection unit down to the cold plates on each server.",
+        "desc": "A guided walkthrough of the OMNICOOL Digital Twin, which I lead. A physics-based Flownex Flow Network Model of the full two-phase loop drives the NVIDIA Omniverse scene through a bidirectional coupling I built, covering the whole system from the rooftop heat-rejection unit down to the cold plates on each server.",
         "highlights": [
-          "Flow Network Model of the full two-phase loop drives the 3D scene",
-          "CFD surrogate models for airflow and heat rejection",
+          "Bidirectional coupling between the Flownex system model and NVIDIA Omniverse",
+          "Component models for pumps, fans, heat exchangers, cold plates and manifolds",
           "Walks through racks, cold plates, manifolds, separator and pumps",
-          "Live readouts of cooling power, IT load and PUE"
+          "Visualization on Apple Vision Pro; FMU-based connection in development"
         ],
         "tags": [
           "NVIDIA Omniverse",
           "OpenUSD",
           "Flownex",
           "Digital Twin"
-        ]
+        ],
+        "note": "CFD airflow visualizations in the video were developed by project partners."
       },
       {
         "src": "videos/omnicool.mp4",
