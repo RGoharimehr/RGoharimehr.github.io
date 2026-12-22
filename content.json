@@ -282,7 +282,7 @@
         "url": "https://github.com/RGoharimehr/RGoharimehr.github.io/tree/main/cooling-lab",
         "demo": "cooling-lab/",
         "lang": "JavaScript",
-        "desc": "A small CFD simulator that runs live in the browser, on a phone or a computer. Add or draw hot chips in a coolant channel and see flow, temperature and pressure drop respond. Lattice Boltzmann flow with finite volume heat transfer, compared with the Schäfer–Turek cylinder benchmark.",
+        "desc": "A small CFD simulator that runs live in the browser, on a phone or a computer. Add or draw parts in a coolant channel, give each its own heat or none, and see flow, temperature and pressure drop respond at Reynolds numbers from 20 to 5,000. Lattice Boltzmann flow with finite volume heat transfer, compared with the Schäfer–Turek cylinder benchmark.",
         "tags": [
           "Lattice Boltzmann",
           "CFD",

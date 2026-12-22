@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Pocket cooling lab</title>
-<meta name="claude:search" content="A live flow and heat simulator in the browser. You place, draw or erase hot chips in a coolant channel with a finger and watch wakes, temperatures and pressure drop respond. It is a small CFD wind tunnel, using a lattice Boltzmann solver, with a built-in check against the published cylinder benchmark. Deep petrol page with a teal to orange heat map.">
+<meta name="claude:search" content="A live flow and heat simulator in the browser. You place, draw or erase solid parts in a coolant channel with a finger, give each one its own heat or none, paint hot spots, and watch wakes, temperatures and pressure drop respond. It is a small CFD wind tunnel, using a lattice Boltzmann solver, with a built-in check against the published cylinder benchmark. Deep petrol page with a teal to orange heat map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A small CFD simulator that runs in your browser. Tap to add hot chips and watch coolant flow, temperature and pressure drop respond.">
+<meta name="description" content="A small CFD simulator that runs in your browser. Add parts with or without heat, paint hot spots, and watch coolant flow, temperature and pressure drop respond.">
 <meta name="author" content="Reza Goharimehr">
 <link rel="canonical" href="https://rgoharimehr.github.io/cooling-lab/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pocket cooling lab: live CFD in your browser">
-<meta property="og:description" content="A small CFD simulator that runs in your browser. Tap to add hot chips and watch coolant flow, temperature and pressure drop respond.">
+<meta property="og:description" content="A small CFD simulator that runs in your browser. Add parts with or without heat, paint hot spots, and watch coolant flow, temperature and pressure drop respond.">
 <meta property="og:url" content="https://rgoharimehr.github.io/cooling-lab/">
 <meta property="og:image" content="https://rgoharimehr.github.io/cooling-lab/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@ header{padding-block:18px 12px}h1{font-size:clamp(32px,5vw,46px)}header p{color:
 .nums span{display:block;font-size:14px;line-height:1.3;color:var(--soft)}b.n{display:block;font-size:clamp(30px,6vw,52px);font-variant-numeric:tabular-nums}
 #peak{color:var(--hot)}
 </style>
-<header class="in"><h1>Pocket cooling lab</h1><p>Tap the channel to add a hot chip. Coolant enters cold on the left.</p></header>
+<header class="in"><h1>Pocket cooling lab</h1><p>Tap the channel to add a part, with or without heat. Coolant enters cold on the left.</p></header>
 <div id="stage"><canvas id="c" role="img" aria-label="Live simulation of coolant flowing past hot chips"></canvas><div id="msg" role="status"></div></div>
 <div class="in">
 <div class="scale"><span id="lo"></span><div id="bar"></div><span id="hi"></span></div>
@@ -53,13 +53,15 @@ header{padding-block:18px 12px}h1{font-size:clamp(32px,5vw,46px)}header p{color:
 .g{display:grid;gap:8px;align-content:start}.g>span,label{font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
+#tip,#ren{font-size:15px;line-height:1.4;color:var(--soft)}
 label output{font-weight:400;color:var(--soft);float:right}
 </style>
 <section class="ctl"><div class="in">
-<div class="g"><span>Touch does</span><div class="row" id="tools"></div><div class="row"><button id="undo">Undo</button><button id="pause">Pause</button><button id="keep">Keep this result</button></div></div>
+<div class="g"><span>Touch does</span><div class="row" id="tools"></div><p id="tip"></p><div class="row"><button id="undo">Undo</button><button id="pause">Pause</button><button id="keep">Keep this result</button></div></div>
+<div class="g"><span>Heat to apply</span><div class="row" id="heats"></div><span id="sht">Shape and size</span><div class="row" id="shapes"></div><div class="row" id="sizes"></div></div>
 <div class="g"><span>Start from</span><div class="row" id="scenes"></div></div>
 <div class="g"><span>Show</span><div class="row" id="views"></div></div>
-<div class="g"><label for="re">Coolant speed<output id="reo"></output></label><input type="range" id="re" min="20" max="250" step="5" value="100"></div>
+<div class="g"><label for="re">Coolant speed<output id="reo"></output></label><input type="range" id="re" min="0" max="100" step="0.5" value="29"><p id="ren"></p></div>
 <div class="g"><span>Coolant</span><div class="row" id="fluids"></div></div>
 <div class="g"><span>Grid</span><div class="row" id="grids"></div></div>
 </div></section>
@@ -83,27 +85,29 @@ label output{font-weight:400;color:var(--soft);float:right}
 </div></section>
 <style>.how p+p{margin-top:0}</style>
 <section class="in sec how"><h2>What it solves</h2>
-<p>Flow uses a lattice Boltzmann method (D2Q9, two relaxation times, with a small eddy viscosity). Heat uses a finite volume scheme through coolant and chips together. Both run live on this device.</p>
-<p>In tests before publishing, frequency landed at 0.296 to 0.299 and heat balanced to within 1%. Peak drag read 6 to 10% high, mostly from the coarse grid and blocky cylinder edge.</p>
+<p>Flow uses a lattice Boltzmann method (D2Q9, central-moment collision, with a Smagorinsky eddy viscosity). Heat uses a finite volume scheme through coolant and chips together. Both run live on this device.</p>
+<p>In tests at Re 100, the shedding frequency was 0.298 on the fine grid and 0.293 on the fast one, just under the published range. Peak drag read 6% and 11% high. Heat balanced to within 2%.</p>
+<p>Above about Re 300 the grid cannot draw the smallest eddies, so their effect is modeled. At Re 5,000 treat the results as trends only: real flow there is turbulent and 3D. Re uses the width of the benchmark cylinder, about a quarter of the channel height.</p>
+<p>Parts marked with a light outline make no heat. A velocity head is measured at the current coolant speed. Chips store less heat than real ones, so they settle sooner but end at the same temperature.</p>
 <p>Published ranges are from <a href="https://www2.karlin.mff.cuni.cz/~hron/NMMO403/dfg_benchmark_results.pdf">Schäfer and Turek (1996)</a>, Table 4.</p>
-<p>It is a 2D sketch, not a design tool. Degrees use a chosen scale, so compare layouts rather than reading absolute temperatures. The two grids differ by up to about 7% on the hottest chip. Phase change is not included.</p>
+<p>It is a 2D sketch, not a design tool. Degrees use a chosen scale, so compare layouts rather than reading absolute temperatures. The two grids agree on the hottest chip to about 3% at Re 100, but differ by about 30% at Re 5,000. Phase change is not included.</p>
 <p>Made by <a href="../">Reza Goharimehr</a>, built with Claude.</p>
 </section>
 <script type="text/plain" id="solver">
-// Flow: lattice Boltzmann, D2Q9, two-relaxation-time collision.
+// Flow: lattice Boltzmann, D2Q9, central-moment collision.
 // Heat: finite volume with a van Leer limiter, solved through coolant and chips together.
 const U0 = 0.04, SP = 24, CS = 18 * Math.SQRT2 * 0.14 ** 2;   // top mean speed, damping columns at the outlet (never shown)
 const CX = [0,1,0,-1,0,1,-1,-1,1], CY = [0,0,1,0,-1,1,1,-1,-1], OP = [0,3,4,1,2,7,8,5,6];
 const WT = [4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36];
 function Sim(W, H) {
   const D = H / 4.1;   // reference width: the benchmark cylinder
-  const KS = 0.2 * D / 30;    // chip conductivity, far above the coolant's
+const KS0 = 0.2 * D / 30;   // chip conductivity at Re 100; it scales with the coolant's as Re changes
   const QS = 150 / (D * D);   // chip heat per cell, scaled so a chip gives the same heat on any grid
-  let UB = U0, slow = 1;   // working speed: lowered for tight gaps so the flow stays well below the speed of sound
+  let UB = U0, slow = 1, rise = 0, hold = 0;   // working speed: lowered for tight gaps so the flow stays well below the speed of sound
   const S = W, N = W * (H + 2), arr = () => new Float32Array(N);   // one wall row above and below
   let f = CX.map(arr), g = CX.map(arr);
-  const s = { W, H, solid: new Uint8Array(N), near: new Uint8Array(N), u: arr(), v: arr(), r: arr(), T: arr(), dT: arr(), dv: arr(),
-    re: 100, pr: 0.7, steps: 0, ro: 1, fx: 0, fy: 0, cells: 0 };
+  const s = { W, H, solid: new Uint8Array(N), near: new Uint8Array(N), u: arr(), v: arr(), r: arr(), T: arr(), dT: arr(), nt: arr(), q: arr(), heat: 0,
+    re: 100, pr: 0.7, steps: 0, time: 0, ro: 1, fx: 0, fy: 0, cells: 0 };
   const off = CX.map((c, k) => c + CY[k] * S);
   const sponge = new Float32Array(W); for (let x = W - SP; x < W; x++) sponge[x] = 0.12 * ((x - W + SP) / SP) ** 2;
   const inlet = new Float32Array(H + 2);
@@ -115,7 +119,7 @@ function Sim(W, H) {
       s.u[i] = u; s.v[i] = v; s.r[i] = 1; s.T[i] = 0;
       for (let k = 0; k < 9; k++) f[k][i] = g[k][i] = feq(k, 1, u, v);
     }
-    s.steps = 0;
+    s.steps = 0; s.time = 0; rise = 0; UB = top();
   };
   // change speed without changing the flow pattern
   const setSpeed = n => { const c = n / UB; if (Math.abs(c - 1) < 1e-3) return; UB = n;
@@ -123,13 +127,14 @@ function Sim(W, H) {
       for (let k = 0; k < 9; k++) f[k][i] = feq(k, b, u * c, v * c) + c * (f[k][i] - feq(k, a, u, v));
       s.r[i] = b; s.u[i] = u * c; s.v[i] = v * c; } };
   s.open = 1;
-  s.halve = () => { slow /= 2; UB = U0 * slow * Math.min(1, s.open / 0.8); s.reset(); };
-  // m: W*H bytes, 1 = chip
+  const top = () => U0 * slow * Math.min(1, s.open / 0.8);
+  s.halve = () => { slow /= 2; UB = top(); s.reset(); };
+  // m: W*H bytes. 0 = coolant, otherwise a solid cell: 1 = no heat, then +20 for each 1x of heat
   s.setMask = m => {
-    s.cells = 0;
+    s.cells = 0; s.heat = 0;
     for (let y = 0; y < H + 2; y++) for (let x = 0; x < W; x++) {
       const i = y * S + x, was = s.solid[i], n = y === 0 || y > H ? 1 : m[(y - 1) * W + x] ? 2 : 0;
-      s.solid[i] = n; if (n === 2) s.cells++;
+      s.solid[i] = n; s.q[i] = n === 2 ? (m[(y - 1) * W + x] - 1) / 20 : 0; s.heat += s.q[i]; if (n === 2) s.cells++; if (n) s.nt[i] = 0;
       if (was && !n) for (let k = 0; k < 9; k++) f[k][i] = WT[k];
       if (n) s.u[i] = s.v[i] = 0;
     }
@@ -138,10 +143,10 @@ function Sim(W, H) {
     }
     s.open = 1;
     for (let x = 0; x < W; x++) { let n = 0; for (let y = 1; y <= H; y++) if (!s.solid[y * S + x]) n++; s.open = Math.min(s.open, n / H); }
-    slow = 1; setSpeed(U0 * Math.min(1, s.open / 0.8));
+    slow = 1; if (UB > top()) setSpeed(top());
   };
   s.step = () => {
-    const nu = UB * D / s.re, { solid, near, u, v, r, T, dT, dv } = s;
+    const nu = UB * D / s.re, { solid, near, u, v, r, T, dT, nt, q: src } = s;
     const [f0,f1,f2,f3,f4,f5,f6,f7,f8] = f, [g0,g1,g2,g3,g4,g5,g6,g7,g8] = g;
     let fx = 0, fy = 0; const p = new Float64Array(9);
     for (let y = 1; y <= H; y++) for (let i = y * S + 1, e = y * S + W - 1; i < e; i++) {
@@ -153,19 +158,19 @@ function Sim(W, H) {
         a1 = p[1]; a2 = p[2]; a3 = p[3]; a4 = p[4]; a5 = p[5]; a6 = p[6]; a7 = p[7]; a8 = p[8];
       } else { a1 = f1[i-1]; a2 = f2[i-S]; a3 = f3[i+1]; a4 = f4[i+S]; a5 = f5[i-1-S]; a6 = f6[i+1-S]; a7 = f7[i+1+S]; a8 = f8[i-1+S]; }
       const rho = a0+a1+a2+a3+a4+a5+a6+a7+a8, ir = 1 / rho, ux = (a1-a3+a5-a6-a7+a8) * ir, uy = (a2-a4+a5+a6-a7-a8) * ir;
-      const q = ux * ux + uy * uy;
-      // Smagorinsky eddy viscosity from the local stress, plus a brake on very fast spots
-      const dg = a5 + a6 + a7 + a8, sx = a1 + a3 + dg - rho * (1 / 3 + ux * ux), sy = a2 + a4 + dg - rho * (1 / 3 + uy * uy), xy = a5 - a6 + a7 - a8 - rho * ux * uy;
-      const t0 = 3 * (nu + sponge[i - y * S] + (q > 0.04 ? Math.min(0.1, (q - 0.04) * 0.6) : 0)) + 0.5;
-      const lp = 0.5 * (t0 + Math.sqrt(t0 * t0 + CS * Math.sqrt(sx * sx + sy * sy + 2 * xy * xy) * ir)) - 0.5, wp = 1 / (lp + 0.5), wm = 1 / (0.25 / lp + 0.5);
-      const b = 1 - 1.5 * q, c1 = rho / 9, c2 = rho / 36;
-      g0[i] = a0 - wp * (a0 - 4 * c1 * b);
-      let sp, sm, x3, d;
-      d = ux; x3 = 3 * d * c1; sp = wp * (0.5 * (a1 + a3) - c1 * (b + 4.5 * d * d)); sm = wm * (0.5 * (a1 - a3) - x3); g1[i] = a1 - sp - sm; g3[i] = a3 - sp + sm;
-      d = uy; x3 = 3 * d * c1; sp = wp * (0.5 * (a2 + a4) - c1 * (b + 4.5 * d * d)); sm = wm * (0.5 * (a2 - a4) - x3); g2[i] = a2 - sp - sm; g4[i] = a4 - sp + sm;
-      d = ux + uy; x3 = 3 * d * c2; sp = wp * (0.5 * (a5 + a7) - c2 * (b + 4.5 * d * d)); sm = wm * (0.5 * (a5 - a7) - x3); g5[i] = a5 - sp - sm; g7[i] = a7 - sp + sm;
-      d = uy - ux; x3 = 3 * d * c2; sp = wp * (0.5 * (a6 + a8) - c2 * (b + 4.5 * d * d)); sm = wm * (0.5 * (a6 - a8) - x3); g6[i] = a6 - sp - sm; g8[i] = a8 - sp + sm;
-      u[i] = ux; v[i] = uy; r[i] = rho;
+      // central moments: only the shear stress is relaxed slowly, every other mode goes straight to equilibrium.
+      // that removes the grid noise which spoils a plain scheme at high Reynolds number
+      const dd = (a1 + a3 - a2 - a4) - rho * (ux * ux - uy * uy), xy = a5 - a6 + a7 - a8 - rho * ux * uy, q = ux * ux + uy * uy;
+      const t0 = 3 * (nu + sponge[i - y * S] + (q > 0.09 ? Math.min(0.1, (q - 0.09) * 0.6) : 0)) + 0.5;
+      const tau = 0.5 * (t0 + Math.sqrt(t0 * t0 + CS * Math.sqrt(0.5 * dd * dd + 2 * xy * xy) * ir)), c = 1 - 1 / tau;   // Smagorinsky eddy viscosity
+      const kd = 0.5 * c * dd, k11 = c * xy, k20 = rho / 3 + kd, k02 = rho / 3 - kd, xx = ux * ux, yy = uy * uy;
+      const mx = rho * ux, my = rho * uy, m20 = k20 + rho * xx, m02 = k02 + rho * yy, m11 = k11 + rho * ux * uy;
+      const m21 = 2 * ux * k11 + uy * k20 + mx * ux * uy, m12 = 2 * uy * k11 + ux * k02 + my * ux * uy, m22 = rho / 9 + xx * k02 + yy * k20 + 4 * ux * uy * k11 + rho * xx * yy;
+      g0[i] = rho - m20 - m02 + m22;
+      g1[i] = 0.5 * (mx + m20 - m12 - m22); g3[i] = 0.5 * (m20 - mx + m12 - m22);
+      g2[i] = 0.5 * (my + m02 - m21 - m22); g4[i] = 0.5 * (m02 - my + m21 - m22);
+      g5[i] = 0.25 * (m11 + m21 + m12 + m22); g6[i] = 0.25 * (m21 - m11 - m12 + m22); g7[i] = 0.25 * (m11 - m21 - m12 + m22); g8[i] = 0.25 * (m12 - m11 - m21 + m22);
+      u[i] = ux; v[i] = uy; r[i] = rho; nt[i] = (tau - t0) / 3;
     }
     // inlet: fixed profile, eased in from rest with a slight lean so wakes can start swinging
     // outlet: pressure follows the mean speed, which lets sound waves leave instead of echoing
@@ -173,7 +178,7 @@ function Sim(W, H) {
     for (let y = 1; y <= H; y++) um += u[y * S + W - 2];
     const ro = 1 + Math.max(-0.1, Math.min(0.1, (um / H - UB * ramp) * Math.sqrt(3))); s.ro = ro;
     for (let y = 1; y <= H; y++) {
-      const a = y * S, b = a + 1, o = a + W - 1, n = o - 1, ui = UB * inlet[y] * ramp * (1 + 0.6 * (1 - ramp) * Math.sin(2 * Math.PI * y / H));
+      const a = y * S, b = a + 1, o = a + W - 1, n = o - 1, ui = UB / r[b] * inlet[y] * ramp * (1 + 0.6 * (1 - ramp) * Math.sin(2 * Math.PI * y / H));
       u[a] = ui; v[a] = 0; r[a] = r[b]; const un = Math.max(0, u[n]), vn = u[n] > 0 ? v[n] : 0; u[o] = un; v[o] = vn; r[o] = ro;
       for (let k = 0; k < 9; k++) {
         g[k][a] = feq(k, r[b], ui, 0) + g[k][b] - feq(k, r[b], u[b], v[b]);
@@ -182,22 +187,28 @@ function Sim(W, H) {
     }
     const t = f; f = g; g = t; s.fx = fx; s.fy = fy;
     // heat
-    const al = nu / s.pr, kh = 2 * al * KS / (al + KS); dT.fill(0); dv.fill(0);
+    const al = nu / s.pr, KS = Math.max(0.02, Math.min(KS0, KS0 * 100 / s.re));
+    // chips store less heat than real ones: same final temperature, reached sooner
+    const cap = 1 / Math.min(1, 5 * Math.max(KS, 2 * al)), kh = 2 * al * KS / (al + KS); dT.fill(0);
     const face = (i, d, w) => {
       const j = i + d, a = solid[i], b = solid[j]; if (a === 1 || b === 1) return;
-      let F = (a ? (b ? KS : kh) : (b ? kh : al)) * (T[i] - T[j]);
+      let F = (a ? (b ? KS : kh) : (b ? kh : al + 0.59 * (nt[i] + nt[j]))) * (T[i] - T[j]);   // eddies also mix heat (turbulent Pr 0.85)
       if (!a && !b) {
         const c = w > 0 ? i : j, up = w > 0 ? i - d : j + d, dn = w > 0 ? j : i;
         const x = T[c] - (up >= 0 && up < N && solid[up] !== 1 ? T[up] : T[c]), z = T[dn] - T[c], m = x * z;
-        F += w * (T[c] + (m > 0 ? m / (x + z) * (1 - Math.abs(w)) : 0)); dv[i] += w; dv[j] -= w;
+        F += w * (T[c] + (m > 0 ? m / (x + z) * (1 - Math.abs(w)) : 0));
       }
       dT[i] -= F; dT[j] += F;
     };
     for (let y = 1; y <= H; y++) for (let i = y * S, e = i + W - 1; i < e; i++) { face(i, 1, 0.5 * (u[i] + u[i+1])); face(i, S, 0.5 * (v[i] + v[i+S])); }
     for (let y = 1; y <= H; y++) { const a = y * S;
-      for (let i = a + 1, e = a + W - 1; i < e; i++) { const t = T[i] + dT[i] + T[i] * dv[i] + (solid[i] === 2 ? UB * QS : 0); T[i] = t > 1e-18 ? t : 0; }
+      for (let i = a + 1, e = a + W - 1; i < e; i++) { const t = solid[i] ? T[i] + (dT[i] + src[i] * UB * QS) * cap : T[i] + dT[i]; T[i] = t > 1e-18 ? t : 0; }
       T[a] = 0; T[a + W - 1] = T[a + W - 2]; }
-    s.steps++;
+    s.steps++; s.time += UB / D;
+    // keep density within about 3% (as for a liquid): run slower when a layout needs a lot of pressure, faster when it does not
+    if (s.steps % 50 === 0) { let p = 0; for (let y = 1; y <= H; y++) p += r[y * S + 2]; rise += 0.15 * (Math.abs(p / H - 1) - rise);
+      if (hold > 0) hold--; else if (rise > 0.03 && UB > 0.003) { setSpeed(UB * 0.75); rise *= 0.56; hold = 12; }
+      else if (rise < 0.01 && UB < top() * 0.99 && s.steps > 4000) { setSpeed(Math.min(top(), UB * 1.2)); rise *= 1.44; hold = 30; } }
   };
   s.stats = () => {
     let pk = 0, hot = -1, out = 0, pin = 0, n = 0, bad = false;
@@ -206,8 +217,8 @@ function Sim(W, H) {
     if (!(pin / n < 1.6 && pin / n > 0.6) || !(pk < 1e5)) bad = true;
     // degrees: chip heat is fixed, coolant speed rises with Re. pressure: in units of half rho U squared at Re 100
     const deg = 4 * 100 / s.re * (D / 30), dp = (pin / n - s.ro) / 3 / (0.5 * UB * UB) * (s.re / 100) ** 2;
-    return { peak: pk * deg, hot, dp, bal: s.cells ? out / (s.cells * UB * QS) : 0, deg, bad,
-      cd: 2 * s.fx / (UB * UB * D), cl: 2 * s.fy / (UB * UB * D), steps: s.steps, ub: UB, t: s.steps * UB / D };
+    return { peak: pk * deg, hot, dp, bal: s.heat ? out / (s.heat * UB * QS) : 0, deg, bad,
+      cd: 2 * s.fx / (UB * UB * D), cl: 2 * s.fy / (UB * UB * D), steps: s.steps, ub: UB, t: s.time };
   };
   s.setMask(new Uint8Array(W * H)); s.reset();
   return s;
@@ -223,16 +234,16 @@ ch.port1.onmessage = () => {
   do { for (let k = 0; k < 4; k++) { sim.step(); n++; }
     q = sim.stats(); adv += 4 * q.ub;
     if (q.bad) { sim.halve(); fresh(); break; }
-    if (!ema) ema = { p: q.peak, d: q.dp, b: q.bal }; const a = Math.min(1, 4 * q.ub / (sim.H / 4.1) / Math.min(8, 0.5 + q.t - mark));
-    ema.p += a * (q.peak - ema.p); ema.d += a * (q.dp - ema.d); ema.b += a * (q.bal - ema.b);
+    if (!ema) ema = { p: q.peak, d: q.dp / (sim.re / 100) ** 2, b: q.bal }; const a = Math.min(1, 4 * q.ub / (sim.H / 4.1) / Math.min(8, 0.5 + q.t - mark));
+    ema.p += a * (q.peak - ema.p); ema.d += a * (q.dp / (sim.re / 100) ** 2 - ema.d); ema.b += a * (q.bal - ema.b);
     if (q.t - mark > 25) { cdm = Math.max(cdm, q.cd); if (pc < 0 && q.cl >= 0) cr.push(q.t); pc = q.cl; if (cr.length > 9) { cr.shift(); } }
   } while (performance.now() - t0 < 13);
   const { W, H, u, v, T, solid } = sim, w = W - SP, F = new Float32Array(w * H), U = new Float32Array(w * H), V = new Float32Array(w * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) { const i = (y + 1) * W + x, j = y * w + x; U[j] = u[i]; V[j] = v[i];
     F[j] = view === 'temp' ? T[i] * q.deg : view === 'speed' ? Math.hypot(u[i], v[i]) / q.ub
-      : solid[i] || !x ? 0 : ((v[i+1] - v[i-1]) - (u[i+W] - u[i-W])) / 2 * (H / 4.1) / q.ub; }
+      : view === 'heat' ? sim.q[i] : solid[i] || !x ? 0 : ((v[i+1] - v[i-1]) - (u[i+W] - u[i-W])) / 2 * (H / 4.1) / q.ub / Math.max(1, Math.sqrt(sim.re / 300)); }
   wait = true;
-  postMessage({ w, H, F, U, V, view, adv: n, ema, t: q.t - mark, hot: q.hot < 0 ? null : [q.hot % W, (q.hot / W | 0) - 1, q.peak],
+  postMessage({ w, H, F, U, V, view, adv: n, ub: q.ub, ema, t: q.t - mark, hot: q.hot < 0 || !sim.heat ? null : [q.hot % W, (q.hot / W | 0) - 1, q.peak],
     st: cr.length > 3 ? (cr.length - 1) / (cr[cr.length - 1] - cr[0]) : 0, cd: cdm }, [F.buffer, U.buffer, V.buffer]);
 };
 onmessage = e => { const m = e.data;
@@ -245,17 +256,28 @@ onmessage = e => { const m = e.data;
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'), cx = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const phone = innerWidth < 600, A = phone ? 1.7 : 2.5, HOTC = '#ff8a4c';
-const C = [0.4878, 0.4878, 'c', 0.12195], sq = (x, y) => [x, y, 'r', 0.065];
+// a part is [x, y, kind, size, heat]. kinds: r square, c round, v upright plate, l flat plate, t wedge, d drawn dot, e erased, h painted heat, f heat for a whole part
+const C = [0.4878, 0.4878, 'c', 0.12195, 1], sq = (x, y, q = 1) => [x, y, 'r', 0.065, q];
+const inside = { r: (x, y, r) => Math.abs(x) < r && Math.abs(y) < r, c: (x, y, r) => x * x + y * y < r * r, v: (x, y, r) => Math.abs(x) < r * 0.3 && Math.abs(y) < r * 2,
+  l: (x, y, r) => Math.abs(x) < r * 2 && Math.abs(y) < r * 0.3, t: (x, y, r) => x > -r && x < r && Math.abs(y) < (x + r) / 2 };
+inside.d = inside.e = inside.h = inside.c;
 const xs = [], fins = []; for (let x = 0.42; x < A - 0.3; x += 0.32) xs.push(x);
-for (let x = 0.42, k = 0; x < A - 0.3; x += 0.16, k++) for (let y = k % 2 ? 0.2 : 0.1; y < 0.95; y += 0.2) fins.push([x, y, 'c', 0.035]);
+for (let x = 0.42, k = 0; x < A - 0.3; x += 0.16, k++) for (let y = k % 2 ? 0.2 : 0.1; y < 0.95; y += 0.2) fins.push([x, y, 'c', 0.035, 1]);
 const SC = { 'Staggered chips': () => xs.flatMap((x, i) => (i % 2 ? [0.42, 0.82] : [0.18, 0.58]).map(y => sq(x, y))), 'Chips in line': () => xs.flatMap(x => [0.3, 0.7].map(y => sq(x, y))),
+  'Uneven heat': () => { const h = [1, 3, 0.5, 2, 1, 0.5, 3, 1]; let n = 0; return xs.flatMap((x, i) => (i % 2 ? [0.42, 0.82] : [0.18, 0.58]).map(y => sq(x, y, h[n++ % 8]))); },
+  'Guide plates': () => [[0.42, 0.13, 'v', 0.06, 0], ...xs.slice(1).flatMap((x, i) => [sq(x, 0.3), sq(x, 0.7), [x - 0.16, 0.5, 'l', 0.05, 0]]), [0.42, 0.87, 'v', 0.06, 0]],
   'Pin fins': () => fins, 'Cylinder': () => [C], 'Empty channel': () => [] };
-const S = { scene: 'Staggered chips', shapes: [], re: 100, pr: 0.7, tool: 'chip', view: 'temp', H: phone ? 82 : 123, on: true, kept: [] };
-let hist = [], w = 0, mask, edge, last = null, top = 40, wk, P = [], msgT;
+const S = { scene: 'Staggered chips', shapes: [], re: 100, pr: 0.7, tool: 'chip', heat: 1, shape: 'r', size: 0.065, view: 'temp', H: phone ? 82 : 123, on: true, kept: [] };
+let hist = [], w = 0, mask, edge, cool, last = null, top = 40, wk, P = [], msgT;
 const say = t => { $('msg').textContent = t; clearTimeout(msgT); msgT = setTimeout(() => $('msg').textContent = '', 2600); };
-const raster = sh => { const H = S.H, m = new Uint8Array(w * H); for (const [a, b, k, r] of sh) { const y0 = Math.max(0, Math.floor((b - r) * H - 1)), y1 = Math.min(H - 1, Math.ceil((b + r) * H));
-    for (let y = y0; y <= y1; y++) for (let x = Math.max(8, Math.floor((a - r) * H - 1)); x <= Math.min(w - 6, Math.ceil((a + r) * H)); x++) {
-      const X = (k === 'c' ? x : x + 0.5) / H - a, Y = (y + 0.5) / H - b; if (k === 'r' ? Math.abs(X) < r && Math.abs(Y) < r : X * X + Y * Y < r * r) m[y * w + x] = k === 'e' ? 0 : 1; } } return m; };
+const raster = sh => { const H = S.H, m = new Uint8Array(w * H);
+  for (const [a, b, k, r, q = 1] of sh) { const c = 1 + Math.round(q * 20);
+    if (k === 'f') { const s0 = Math.floor(b * H) * w + Math.floor(a * H); if (!m[s0]) continue; const seen = new Uint8Array(w * H), st = [s0]; seen[s0] = 1;
+      while (st.length) { const i = st.pop(), x = i % w; m[i] = c; for (const n of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (n >= 0 && n < m.length && m[n] && !seen[n]) { seen[n] = 1; st.push(n); } } continue; }
+    const R = r * 2, y0 = Math.max(0, Math.floor((b - R) * H - 1)), y1 = Math.min(H - 1, Math.ceil((b + R) * H)), o = k === 'c' ? 0 : 0.5;
+    for (let y = y0; y <= y1; y++) for (let x = Math.max(8, Math.floor((a - R) * H - 1)); x <= Math.min(w - 6, Math.ceil((a + R) * H)); x++)
+      if (inside[k]((x + o) / H - a, (y + 0.5) / H - b, r)) { const i = y * w + x; if (k === 'e') m[i] = 0; else if (k !== 'h' || m[i]) m[i] = c; } }
+  return m; };
 // every layout must leave a real path for the coolant
 const passes = m => { const H = S.H, need = 0.16 * H; for (let x = 0; x < w; x++) { let n = 0; for (let y = 0; y < H; y++) n += !m[y * w + x]; if (n < need) return false; }
   const g = Math.max(2, Math.round(H * 0.03)), ok = new Uint8Array(w * H), q = [];
@@ -263,8 +285,8 @@ const passes = m => { const H = S.H, need = 0.16 * H; for (let x = 0; x < w; x++
   for (let y = 0; y < H; y++) if (free(0, y)) { ok[y * w] = 1; q.push(y * w); }
   while (q.length) { const i = q.pop(), x = i % w, y = i / w | 0; if (x === w - 1) return true;
     for (const [a, b] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]) if (a >= 0 && b >= 0 && b < H && !ok[b * w + a] && free(a, b)) { ok[b * w + a] = 1; q.push(b * w + a); } } return false; };
-const outline = () => { const H = S.H, at = (x, y) => x >= 0 && y >= 0 && x < w && y < H && mask[y * w + x]; edge = new Path2D();
-  for (let y = 0; y <= H; y++) for (let x = 0; x <= w; x++) { if (at(x, y) !== at(x - 1, y) && !!at(x, y) !== !!at(x - 1, y)) { edge.moveTo(x, y); edge.lineTo(x, y + 1); } if (!!at(x, y) !== !!at(x, y - 1)) { edge.moveTo(x, y); edge.lineTo(x + 1, y); } } };
+const outline = () => { const H = S.H, at = (x, y) => x >= 0 && y >= 0 && x < w && y < H && mask[y * w + x]; edge = new Path2D(); cool = new Path2D(); const put = (a, b) => (a || b) === 1 ? cool : edge;
+  for (let y = 0; y <= H; y++) for (let x = 0; x <= w; x++) { if (!!at(x, y) !== !!at(x - 1, y)) { const p = put(at(x, y), at(x - 1, y)); p.moveTo(x, y); p.lineTo(x, y + 1); } if (!!at(x, y) !== !!at(x, y - 1)) { const p = put(at(x, y), at(x, y - 1)); p.moveTo(x, y); p.lineTo(x + 1, y); } } };
 const apply = (sh, opt = {}) => { const m = raster(sh); if (!passes(m)) { say('Leave a gap for the coolant'); return false; }
   S.shapes = sh; mask = m; outline(); wk.postMessage({ mask: m, reset: !!opt.reset }); $('undo').disabled = !hist.length; return true; };
 const isBench = () => S.scene === 'Cylinder' && S.re === 100;
@@ -272,73 +294,83 @@ const build = () => { w = Math.round(A * S.H); mask = raster(S.shapes); outline(
   const h = S.H, f = [0.3, 0.5]; P = Array.from({ length: calm ? 0 : phone ? 220 : 420 }, () => [Math.random() * w, Math.random() * h, Math.random()]);
   wk.postMessage({ size: [w, h] }); wk.postMessage({ re: S.re, pr: S.pr, view: S.view, mask, reset: true, ack: true }); };
 // colour maps
-const MAP = { temp: ['#0b3c49','#14616a','#3f9c95','#efdfae','#ff9a4f','#e23f25','#b01822'], speed: ['#0b3c49','#15606c','#4aa3a8','#bfe3dc','#ffffff'], spin: ['#e9f7f4','#63b6b8','#0b3c49','#ff8a4c','#ffe3c2'] };
+const MAP = { heat: ['#0b3c49','#efdfae','#ffb15f','#f46a35','#cf2a22','#8f1020'], temp: ['#0b3c49','#14616a','#3f9c95','#efdfae','#ff9a4f','#e23f25','#b01822'], speed: ['#0b3c49','#15606c','#4aa3a8','#bfe3dc','#ffffff'], spin: ['#e9f7f4','#63b6b8','#0b3c49','#ff8a4c','#ffe3c2'] };
 const lut = {}; for (const k in MAP) { const c = MAP[k].map(h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16))), a = new Uint32Array(256);
   for (let i = 0; i < 256; i++) { const t = i / 255 * (c.length - 1), j = Math.min(c.length - 2, t | 0), q = [0,1,2].map(n => Math.round(c[j][n] + (c[j+1][n] - c[j][n]) * (t - j))); a[i] = 255 << 24 | q[2] << 16 | q[1] << 8 | q[0]; } lut[k] = a; }
 const off = document.createElement('canvas'), ox = off.getContext('2d'); let img, px;
 const size = () => { const W = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); cv.style.height = W / A + 'px'; cv.width = W * d; cv.height = W / A * d; draw(0); };
 const draw = adv => { const m = last; if (!m) return; const { w, H, F, U, V, view } = m;
   if (off.width !== w || off.height !== H) { off.width = w; off.height = H; img = ox.createImageData(w, H); px = new Uint32Array(img.data.buffer); }
-  const L = lut[view], n = w * H; let a = 0, b = 255 / top; if (view === 'spin') { a = 127.5; b = 127.5 / 7; } else if (view === 'speed') b = 255 / 2.6;
+  const L = lut[view], n = w * H; let a = 0, b = 255 / top; if (view === 'spin') { a = 127.5; b = 127.5 / 7; } else if (view === 'speed') b = 255 / 3; else if (view === 'heat') b = 255 / 5;
   for (let i = 0; i < n; i++) { const q = a + F[i] * b; px[i] = L[q < 0 ? 0 : q > 255 ? 255 : q | 0]; }
   ox.putImageData(img, 0, 0);
   const s = cv.width / w; cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(off, 0, 0, cv.width, cv.height);
   cx.setTransform(s, 0, 0, cv.height / H, 0, 0);
-  if (P.length) { cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.lineWidth = 0.35; cx.beginPath();
+  if (P.length) { cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.lineWidth = 0.35; cx.beginPath(); const tail = 2.8 / m.ub;
     for (const p of P) { const i = (p[1] | 0) * w + (p[0] | 0), u = U[i], v = V[i];
       p[0] += u * adv; p[1] += v * adv; p[2] -= 0.003;
       if (!(p[0] < w - 1) || p[0] < 0 || p[1] < 0 || p[1] >= H || p[2] < 0 || mask[(p[1] | 0) * w + (p[0] | 0)]) { p[0] = Math.random() * w * 0.98; p[1] = Math.random() * H; p[2] = 0.4 + Math.random(); continue; }
-      cx.moveTo(p[0], p[1]); cx.lineTo(p[0] - u * 70, p[1] - v * 70); } cx.stroke(); }
-  if (edge) { cx.strokeStyle = view === 'temp' ? 'rgba(4,30,38,.85)' : '#f3f8f5'; cx.lineWidth = 0.55; cx.lineCap = 'square'; cx.stroke(edge); }
+      cx.moveTo(p[0], p[1]); cx.lineTo(p[0] - u * tail, p[1] - v * tail); } cx.stroke(); }
+  if (edge) { cx.strokeStyle = view === 'temp' ? 'rgba(4,30,38,.85)' : '#f3f8f5'; cx.lineWidth = 0.55; cx.lineCap = 'square'; cx.stroke(edge); cx.strokeStyle = '#f3f8f5'; cx.stroke(cool); }
   if (m.hot && view === 'temp') { const d = cv.width / cv.clientWidth, X = (m.hot[0] + 0.5) * s, Y = (m.hot[1] + 0.5) * s, t = Math.round(m.hot[2]) + '°'; cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.font = `600 ${15 * d}px Barlow,sans-serif`; const tw = cx.measureText(t).width + 12 * d, up = Y > 50 * d, x = Math.min(cv.width - tw - 4, Math.max(4, X - tw / 2)), y = up ? Y - 42 * d : Y + 20 * d;
     cx.fillStyle = '#f3f8f5'; cx.beginPath(); cx.roundRect(x, y, tw, 22 * d, 4 * d); cx.fill(); cx.fillRect(X - d, up ? y + 22 * d : Y, 2 * d, up ? Y - y - 22 * d : 20 * d); cx.fillStyle = '#072c36'; cx.textBaseline = 'middle'; cx.fillText(t, x + 6 * d, y + 11.5 * d); } };
 let tick = 0;
 const nums = m => { const e = m.ema, chips = S.shapes.length && m.hot; if (!e) return;
   $('peak').textContent = chips ? Math.round(settled(m) ? e.p : m.hot[2]) + '°' : '–'; const early = m.t < 3; $('dp').textContent = early ? '…' : e.d.toFixed(e.d < 10 ? 1 : 0);
-  $('bal').textContent = chips ? Math.max(0, Math.round(e.b * 100)) + '%' : '–';
-  $('balt').textContent = !chips ? 'no chips yet' : 'of chip heat leaving' + (settled(m) ? ': settled' : ': still warming');
+  $('bal').textContent = chips && m.t < 6 ? '…' : chips ? Math.max(0, Math.round(e.b * 100)) + '%' : '–';
+  $('balt').textContent = !chips ? 'no heated parts yet' : 'of chip heat leaving' + (settled(m) ? ': settled' : ': still warming');
   $('keep').disabled = !chips || !settled(m);
-  $('lo').textContent = S.view === 'temp' ? '0°' : S.view === 'speed' ? 'Still' : 'Counter'; $('hi').textContent = S.view === 'temp' ? Math.round(top) + '°' : S.view === 'speed' ? '2.6× mean' : 'Clockwise';
+  $('lo').textContent = S.view === 'heat' ? 'No heat' : S.view === 'temp' ? '0°' : S.view === 'speed' ? 'Still' : 'Counter'; $('hi').textContent = S.view === 'heat' ? '5×' : S.view === 'temp' ? Math.round(top) + '°' : S.view === 'speed' ? '3× mean' : 'Clockwise';
   const b = isBench(); $('st').textContent = b && m.st ? m.st.toFixed(3) : '–'; $('cd').textContent = b && m.st ? m.cd.toFixed(2) : '–';
   $('cs').textContent = !b ? '' : m.st ? 'Measured live, over the last few swings of the wake.' : `Letting the wake develop: ${Math.min(99, Math.round(m.t / 38 * 100))}%`; };
-const settled = m => m.t > 12 && Math.abs(m.ema.b - 1) < 0.06;
-const label = () => { $('reo').textContent = 'Re ' + S.re; $('bar').style.background = `linear-gradient(90deg,${MAP[S.view].join()})`; cv.style.touchAction = S.tool === 'chip' ? 'pan-y' : 'none';
-  for (const [id, key] of [['tools','tool'],['views','view'],['fluids','pr'],['grids','H'],['scenes','scene']]) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === String(S[key])); };
+const settled = m => m.t > 15 && Math.abs(m.ema.b - 1) < (S.re > 300 ? 0.12 : 0.06);
+const label = () => { $('reo').textContent = 'Re ' + S.re.toLocaleString(); $('ren').textContent = S.re <= 300 ? 'Eddies are fully drawn on this grid.' : S.re <= 1000 ? 'The smallest eddies are modeled, not drawn.' : 'Rough estimate: most small eddies are modeled, and real turbulence is 3D. Use it for trends.';
+  $('tip').textContent = { chip: 'Tap to place a part with the heat, shape and size chosen here.', draw: 'Drag to draw a solid with the chosen heat.', part: 'Tap a part to give all of it the chosen heat.', spot: 'Drag over a part to paint the chosen heat on just that area.', erase: 'Drag to remove solid.' }[S.tool];
+  for (const i of ['sht', 'shapes', 'sizes']) $(i).hidden = S.tool !== 'chip'; $('bar').style.background = `linear-gradient(90deg,${MAP[S.view].join()})`; cv.style.touchAction = S.tool === 'chip' || S.tool === 'part' ? 'pan-y' : 'none';
+  for (const [id, key] of [['tools','tool'],['views','view'],['fluids','pr'],['grids','H'],['scenes','scene'],['heats','heat'],['shapes','shape'],['sizes','size']]) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === String(S[key])); };
 const group = (id, list, fn) => { $(id).innerHTML = list.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); label(); } }; };
 const load = n => { hist = []; S.scene = n; apply(SC[n](), { reset: true }); play(true); };
 const play = v => { S.on = v; $('pause').textContent = v ? 'Pause' : 'Play'; wk.postMessage({ on: v && !document.hidden }); };
-const setRe = v => { S.re = v; $('re').value = v; wk.postMessage({ re: v }); };
-group('tools', [['chip','Add chip'],['draw','Draw'],['erase','Erase']], v => S.tool = v);
+const RE = p => { const v = 20 * 250 ** (p / 100), k = v < 100 ? 5 : v < 1000 ? 10 : 100; return Math.round(v / k) * k; }, RP = v => Math.log(v / 20) / Math.log(250) * 100;
+const setRe = v => { S.re = v; $('re').value = RP(v); wk.postMessage({ re: v }); };
+group('tools', [['chip','Add part'],['draw','Draw'],['part','Set part heat'],['spot','Paint hot spot'],['erase','Erase']], v => { S.tool = v; if ((v === 'part' || v === 'spot') && S.view !== 'heat') { S.view = 'heat'; wk.postMessage({ view: 'heat' }); } });
+group('heats', [['0','None'],['0.5','½×'],['1','1×'],['2','2×'],['3','3×'],['5','5×']], v => S.heat = +v);
+group('shapes', [['r','Square'],['c','Round'],['v','Upright plate'],['l','Flat plate'],['t','Wedge']], v => S.shape = v);
+group('sizes', [['0.035','Small'],['0.065','Medium'],['0.11','Large']], v => S.size = +v);
 group('scenes', Object.keys(SC).map(k => [k, k]), load);
-group('views', [['temp','Temperature'],['speed','Speed'],['spin','Swirl']], v => { S.view = v; wk.postMessage({ view: v }); });
+group('views', [['temp','Temperature'],['speed','Speed'],['spin','Swirl'],['heat','Heat source']], v => { S.view = v; wk.postMessage({ view: v }); });
 group('fluids', [['0.7','Like air (Pr 0.7)'],['5','Like water (Pr 5)']], v => { S.pr = +v; wk.postMessage({ pr: S.pr }); });
 group('grids', [['82','Fast'],['123','Fine']], v => { S.H = +v; build(); });
-$('re').oninput = e => { S.re = +e.target.value; wk.postMessage({ re: S.re }); label(); };
+$('re').oninput = e => { S.re = RE(+e.target.value); wk.postMessage({ re: S.re }); label(); };
 $('pause').onclick = () => play(!S.on);
 $('undo').onclick = () => { const h = hist.pop(); if (h) { S.scene = h.scene; apply(h.shapes); label(); } };
 $('run').onclick = () => { setRe(100); S.view = 'spin'; wk.postMessage({ view: 'spin' }); load('Cylinder'); label(); $('stage').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
 const kept = () => { $('none').hidden = S.kept.length > 0; const a = Math.max(...S.kept.map(k => k.p)), b = Math.max(...S.kept.map(k => k.d));
-  $('kept').innerHTML = S.kept.map((k, i) => `<div class="k"><div><b>${k.name}</b><br>Re ${k.re}, ${k.pr < 1 ? 'like air' : 'like water'}</div><button data-i="${i}" aria-label="Remove ${k.name}">Remove</button><i><u style="width:${k.p / a * 100}%"></u>${Math.round(k.p)}° hottest</i><i><u style="width:${Math.max(1, k.d / b * 100)}%"></u>${k.d.toFixed(1)} heads</i></div>`).join(''); };
+  $('kept').innerHTML = S.kept.map((k, i) => `<div class="k"><div><b>${k.name}</b><br>Re ${k.re.toLocaleString()}, ${k.pr < 1 ? 'like air' : 'like water'}</div><button data-i="${i}" aria-label="Remove ${k.name}">Remove</button><i><u style="width:${k.p / a * 100}%"></u>${Math.round(k.p)}° hottest</i><i><u style="width:${Math.max(1, k.d / b * 100)}%"></u>${k.d.toFixed(1)} heads</i></div>`).join(''); };
 $('kept').onclick = e => { const b = e.target.closest('button'); if (b) { S.kept.splice(+b.dataset.i, 1); kept(); } };
 $('keep').onclick = () => { if (!last) return; S.kept.unshift({ name: S.scene, re: S.re, pr: S.pr, p: last.ema.p, d: last.ema.d }); S.kept.length = Math.min(8, S.kept.length); kept(); say('Kept below'); };
 // touch
 const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * A, (e.clientY - r.top) / r.height]; };
 const push = () => { hist.push({ shapes: S.shapes, scene: S.scene }); if (hist.length > 40) hist.shift(); };
 let stroke = null, lp;
-const dab = (x, y) => { const e = S.tool === 'erase', r = e ? 0.06 : 0.028, d = Math.hypot(x - lp[0], y - lp[1]), n = Math.max(1, Math.ceil(d / 0.02)), add = []; for (let i = 1; i <= n; i++) add.push([lp[0] + (x - lp[0]) * i / n, lp[1] + (y - lp[1]) * i / n, e ? 'e' : 'd', r]);
+const dab = (x, y) => { const e = S.tool === 'erase', r = e ? 0.06 : S.tool === 'spot' ? 0.03 : 0.028, d = Math.hypot(x - lp[0], y - lp[1]), n = Math.max(1, Math.ceil(d / 0.02)), add = []; for (let i = 1; i <= n; i++) add.push([lp[0] + (x - lp[0]) * i / n, lp[1] + (y - lp[1]) * i / n, e ? 'e' : S.tool === 'spot' ? 'h' : 'd', r, S.heat]);
   lp = [x, y]; if (!apply([...S.shapes, ...add])) stroke = null; };
-cv.onpointerdown = e => { if (S.tool === 'chip') return; e.preventDefault(); cv.setPointerCapture(e.pointerId); push(); S.scene = 'Your layout'; label(); stroke = e.pointerId; lp = pos(e); dab(...lp); };
+const tap = () => S.tool === 'chip' || S.tool === 'part';
+cv.onpointerdown = e => { if (tap()) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); push(); S.scene = 'Your layout'; label(); stroke = e.pointerId; lp = pos(e); dab(...lp); };
 cv.onpointermove = e => { if (stroke === e.pointerId) dab(...pos(e)); };
 cv.onpointerup = cv.onpointercancel = () => stroke = null;
-cv.onclick = e => { if (S.tool !== 'chip') return; const [x, y] = pos(e); push(); if (apply([...S.shapes, sq(Math.min(A - 0.15, Math.max(0.2, x)), Math.min(0.935, Math.max(0.065, y)))])) { S.scene = 'Your layout'; label(); } else { hist.pop(); $('undo').disabled = !hist.length; } };
+cv.onclick = e => { if (!tap()) return; const [x, y] = pos(e), r = S.size, hx = S.shape === 'l' ? r * 2 : r, hy = S.shape === 'v' ? r * 2 : S.shape === 'l' ? r * 0.3 : r;
+  if (S.tool === 'part' && !mask[Math.min(S.H - 1, y * S.H | 0) * w + Math.min(w - 1, x * S.H | 0)]) return say('Tap on a part');
+  const p = S.tool === 'part' ? [x, y, 'f', 0, S.heat] : [Math.min(A - 0.08 - hx, Math.max(0.12 + hx, x)), Math.min(1 - hy, Math.max(hy, y)), S.shape, r, S.heat];
+  push(); if (apply([...S.shapes, p])) { S.scene = 'Your layout'; label(); } else { hist.pop(); $('undo').disabled = !hist.length; } };
 document.addEventListener('visibilitychange', () => wk.postMessage({ on: S.on && !document.hidden }));
 const start = d => { if (d && d.shapes) Object.assign(S, d); else S.shapes = SC[S.scene]();
   wk = new Worker(URL.createObjectURL(new Blob([$('solver').textContent], { type: 'text/javascript' })));
   wk.onmessage = e => requestAnimationFrame(() => { const m = e.data; wk.postMessage({ ack: true }); if (m.w !== w || m.view !== S.view) return; last = m;
     if (m.view === 'temp' && m.hot) top += (Math.max(8, m.hot[2]) - top) * 0.05; draw(m.adv); if (tick++ % 12 === 0) nums(m); });
   wk.onerror = () => say('The solver could not start in this browser');
-  $('re').value = S.re; $('undo').disabled = true; $('keep').disabled = true; build(); kept(); label(); play(S.on);
+  $('re').value = RP(S.re); $('undo').disabled = true; $('keep').disabled = true; build(); kept(); label(); play(S.on);
   const ro = new ResizeObserver(size); ro.observe($('stage')); };
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ ...S })); hot?.ready ? hot.ready(start) : start(hot?.data);
 }</script>
